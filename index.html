@@ -370,6 +370,10 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .looked .ob div,.ob.img div{background:var(--g1)}
 .looked .ob div.alt,.ob.img div.alt{background:var(--g2)}
 .looked .ob div.o,.looked .ob div.o.alt,.ob.img div.o{background:color-mix(in srgb,var(--e1) 8%,transparent)}
+.scroll{position:relative}
+.pongc{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:none;border-radius:12px;cursor:none}
+.oppb .pongc{cursor:default}
+.pongb{background:linear-gradient(90deg,#ffd24a,#ff9a1f);color:#3a2a10}
 </style>
 </head>
 <body>
@@ -456,6 +460,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
         <div class="scroll"><div class="board" id="board" role="grid" data-ia="board"></div></div>
         <div class="htools">
           <button class="tool" id="flagMode" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3v18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7 4l11 4.5L7 13z" fill="currentColor"/></svg><span data-i="flagMode"></span></button>
+          <button class="tool pongb" id="pongBtn" hidden></button>
           <span class="hint" data-i="hint"></span>
         </div>
       </div>
@@ -508,7 +513,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 const I18N={
 it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sfida gli amici',onlineHint:'Crea una stanza e manda il link: fino a 4 giocatori, ognuno col suo campo.',create:'Crea una stanza',orCode:'oppure entra con un codice',codePh:'CODICE',codeAria:'Codice della stanza',join:'Entra',
   solo:'Allenati da solo',soloHint:'Scegli il livello: il campo qui sotto riparte subito.',lv_facile:'Facile',lv_medio:'Medio',lv_esperto:'Esperto',newGame:'Nuova partita',minesLeft:'Mine rimaste',time:'Tempo',board:'Campo',cell:(x,y)=>`Casella ${x},${y}`,
-  flagMode:'Bandierina',hint:'Clic destro o tieni premuto per la bandierina · clic su un numero per aprire i vicini',room:'Stanza',copy:'Copia link',copied:'Copiato!',selected:'Selezionato: copialo',inviteAria:'Link d’invito',level:'Livello',leave:'Esci dalla stanza',exit:'Esci',toLobby:'Torna alla lobby',
+  flagMode:'Bandierina',pongOpen:'🏓 Gioca a Pong',pongClose:'✕ Chiudi Pong',pongHelp:'Trascina o usa le frecce per muovere la racchetta',pongBest:n=>`record ${n}`,pongMiss:'Mancata! Si riparte',t_jpong:'🏓 99 punti! Hai sbloccato il titolo John Pong',t_pongOn:n=>`${n} sta giocando a Pong`,hint:'Clic destro o tieni premuto per la bandierina · clic su un numero per aprire i vicini',room:'Stanza',copy:'Copia link',copied:'Copiato!',selected:'Selezionato: copialo',inviteAria:'Link d’invito',level:'Livello',leave:'Esci dalla stanza',exit:'Esci',toLobby:'Torna alla lobby',
   waitSlot:'In attesa di un giocatore…',youTag:'(tu)',you:'Tu',hostTag:'Ha creato la stanza',ready:'Pronto',wins:n=>n===1?'1 vittoria':n+' vittorie',needTwo:'Servono almeno 2 giocatori',startN:n=>`Inizia la partita · ${n} giocatori`,
   full:'La stanza è piena (massimo 4): guardi la prossima partita.',waitHost:'Aspetta che chi ha creato la stanza faccia partire la partita…',lobbyInfo0:'Manda il link o il codice agli amici: compaiono qui appena entrano.',
   lobbyInfo:n=>`${n} giocatori: ognuno avrà il suo campo, ${n===2?'uno di fianco all’altro':n===3?'tre in fila':'in una griglia 2×2'}.`,roomRound:(c,r)=>`Stanza ${c} · round ${r}`,
@@ -533,7 +538,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   chatTitle:'Chat',chatPh:'Scrivi un messaggio…',send:'Invia',chatOff:'Entra in una stanza per chattare con gli altri.',chatEmpty:'Nessun messaggio. Scrivi qualcosa: vola anche sullo schermo!',player:'Giocatore'},
 en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Challenge friends',onlineHint:'Create a room and share the link: up to 4 players, each on their own board.',create:'Create a room',orCode:'or join with a code',codePh:'CODE',codeAria:'Room code',join:'Join',
   solo:'Practice solo',soloHint:'Pick a level: the board below restarts right away.',lv_facile:'Easy',lv_medio:'Medium',lv_esperto:'Expert',newGame:'New game',minesLeft:'Mines left',time:'Time',board:'Board',cell:(x,y)=>`Cell ${x},${y}`,
-  flagMode:'Flag',hint:'Right-click or long-press to flag · click a number to open its neighbours',room:'Room',copy:'Copy link',copied:'Copied!',selected:'Selected: copy it',inviteAria:'Invite link',level:'Level',leave:'Leave room',exit:'Leave',toLobby:'Back to lobby',
+  flagMode:'Flag',pongOpen:'🏓 Play Pong',pongClose:'✕ Close Pong',pongHelp:'Drag or use the arrow keys to move the paddle',pongBest:n=>`best ${n}`,pongMiss:'Missed! Starting over',t_jpong:'🏓 99 points! You unlocked the title John Pong',t_pongOn:n=>`${n} is playing Pong`,hint:'Right-click or long-press to flag · click a number to open its neighbours',room:'Room',copy:'Copy link',copied:'Copied!',selected:'Selected: copy it',inviteAria:'Invite link',level:'Level',leave:'Leave room',exit:'Leave',toLobby:'Back to lobby',
   waitSlot:'Waiting for a player…',youTag:'(you)',you:'You',hostTag:'Room host',ready:'Ready',wins:n=>n===1?'1 win':n+' wins',needTwo:'Need at least 2 players',startN:n=>`Start the match · ${n} players`,
   full:'The room is full (max 4): you will watch the next match.',waitHost:'Waiting for the host to start the match…',lobbyInfo0:'Send the link or the code to your friends: they show up here as soon as they join.',
   lobbyInfo:n=>`${n} players: everyone gets their own board, ${n===2?'side by side':n===3?'three in a row':'in a 2×2 grid'}.`,roomRound:(c,r)=>`Room ${c} · round ${r}`,
@@ -799,6 +804,10 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
       case 'look':{const p=this.player(from);p.an=ANIMS.includes(m.an)?m.an:'spenta';p.ref=typeof m.ref==='string'?m.ref.slice(0,40):null;refreshLooks();break;}
       case 'snd':{const p=this.player(from);p.snd=okSnd(m.src)?m.src:null;p.sndName=cleanName(m.label);if(!p.snd)this.have.delete(from+'/snd');renderPads();break;}
       case 'play':if(typeof m.who==='string')playSound(m.who,from);break;
+      case 'pong':{if(!match||m.id!==match.id||!match.players.includes(from))break;const p=this.player(from);
+        const ok=Array.isArray(m.b)&&m.b.length===4&&m.b.every(Number.isFinite)&&Number.isFinite(m.p)&&Number.isFinite(m.c)&&Number.isInteger(m.s);
+        const was=!!(p.pong&&p.pong.on);p.pong=m.on&&ok?{b:m.b,p:m.p,c:m.c,s:Math.max(0,Math.min(999,m.s)),best:Number.isInteger(m.best)?m.best:0,miss:!!m.miss,on:true,at:Date.now()}:null;
+        if(p.pong&&!was)toast(T('t_pongOn',this.nameOf(from)));pongViewKick();break;}
       case 'stopsnd':stopSounds();toast(T('t_stopped',this.nameOf(from)));break;
       case 'chat':{const t=cleanText(m.text);if(t)addChat(from,t);break;}
       case 'match':if(from===this.host)this.onMatch(m);break;
@@ -841,7 +850,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     this.round++;this.phase='game';
     const msg={t:'match',from:this.me,id:newGid(),round:this.round,lv,maps,players:this.order.map(x=>x.id),in:3000};
     this.pub(msg);this.onMatch(msg);this.publishState();},
-  onMatch(msg){if(match&&match.id===msg.id)return;const L=LEVELS[msg.lv];if(!L)return;const n=L.w*L.h;
+  onMatch(msg){if(match&&match.id===msg.id)return;pongStop();for(const p of this.players.values())p.pong=null;const L=LEVELS[msg.lv];if(!L)return;const n=L.w*L.h;
     if(!Number.isFinite(msg.id)||!msg.maps||typeof msg.maps!=='object'||!Array.isArray(msg.players)||!msg.players.length||msg.players.length>MAXP||!msg.players.every(x=>typeof x==='string'))return;
     const boards={};for(const id of msg.players){const b=msg.maps[id];if(!b||!okHex(b.m,n)||!Number.isInteger(b.safe)||b.safe<0||b.safe>=n)return;
       const mm=unhex(b.m,n);if(mm.reduce((a,c)=>a+c,0)!==L.m||mm[b.safe])return;boards[id]={mines:mm,safe:b.safe,cnt:mm.map((_,i)=>nbOf(i,L.w,L.h).filter(j=>mm[j]).length)};}
@@ -868,7 +877,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     const rank=P.sort((a,b)=>(b.st==='win')-(a.st==='win')||b.o-a.o||a.ms-b.ms).map(p=>p.id);
     this.wins[rank[0]]=(this.wins[rank[0]]||0)+1;
     const msg={t:'end',from:this.me,id:match.id,rank,wins:this.wins};match.endMsg=msg;this.pub(msg);this.onEnd(msg);this.publishState();},
-  onEnd(msg){if(!match||msg.id!==match.id||match.over||!Array.isArray(msg.rank))return;
+  onEnd(msg){if(!match||msg.id!==match.id||match.over||!Array.isArray(msg.rank))return;pongStop();
     const rank=msg.rank.filter(id=>match.players.includes(id));if(!rank.length)return;
     match.over=true;match.rank=rank;this.wins=sanitizeWins(msg.wins);
     if(!match.spect&&match.players.includes(this.me)&&!match.paid){match.paid=true;const pr=match.prog.get(this.me)||{o:0,tot:1},pct=Math.min(1,pr.o/(pr.tot||1)),won=rank[0]===this.me,k={facile:1,medio:1.6,esperto:2.4}[match.lv]||1;
@@ -933,7 +942,7 @@ const ITEMS=[
  {id:'ti_alb',c:'titolo',r:'c',n:'Albanese'},{id:'ti_mac',c:'titolo',r:'c',n:'Macedone'},{id:'ti_bul',c:'titolo',r:'c',n:'Bulgaro'},{id:'ti_gre',c:'titolo',r:'c',n:'Greco'},{id:'ti_kos',c:'titolo',r:'c',n:'Kosovaro'},
  {id:'ti_mol',c:'titolo',r:'r',n:'Moldavo'},{id:'ti_goff',c:'titolo',r:'r',n:'Goffred Eptins'},
  {id:'ti_104',c:'titolo',r:'e',n:'104'},{id:'ti_cookie',c:'titolo',r:'e',n:'Give me some damn cookies'},{id:'ti_bestia',c:'titolo',r:'e',n:'Signor Bestia'},
- {id:'ti_bos',c:'titolo',r:'l',n:'Bosniaco'},{id:'ti_navi',c:'titolo',r:'l',n:'Navi Moldavia'},
+ {id:'ti_bos',c:'titolo',r:'l',n:'Bosniaco'},{id:'ti_navi',c:'titolo',r:'l',n:'Navi Moldavia'},{id:'ti_jpong',c:'titolo',r:'l',n:'John Pong',x:1},
  {id:'co_verde',c:'cornice',r:'c',n:'Verde prato',v:'#5bd16b'},{id:'co_blu',c:'cornice',r:'c',n:'Blu notte',v:'#3b6cff'},{id:'co_rosso',c:'cornice',r:'c',n:'Rosso',v:'#ff4d4d'},{id:'co_bianco',c:'cornice',r:'c',n:'Bianco',v:'#f4efe4'},
  {id:'co_oro',c:'cornice',r:'r',n:'Oro',v:'#ffd24a'},{id:'co_bih',c:'cornice',r:'r',n:'Bosnia',v:'bih'},{id:'co_neon',c:'cornice',r:'r',n:'Neon',v:'neon'},
  {id:'co_arc',c:'cornice',r:'e',n:'Arcobaleno',v:'rainbow'},{id:'co_ice',c:'cornice',r:'e',n:'Ghiaccio',v:'ice'},{id:'co_tox',c:'cornice',r:'e',n:'Tossico',v:'tox'},
@@ -941,6 +950,7 @@ const ITEMS=[
  {id:'fl_pin',c:'bandierina',r:'c',n:'Puntina',v:'📍'},{id:'fl_x',c:'bandierina',r:'c',n:'Croce',v:'❌'},
  {id:'fl_mel',c:'bandierina',r:'r',n:'Melanzana',v:'🍆'},
  {id:'fl_capra',c:'bandierina',r:'e',n:'Capra',v:'🐐'},
+ {id:'fl_md',c:'bandierina',r:'l',n:'Moldavia',v:'<svg viewBox="0 0 32 16" width="1.25em" height=".7em" aria-hidden="true" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)"><rect width="11" height="16" fill="#0046ae"/><rect x="10.67" width="10.67" height="16" fill="#ffd200"/><rect x="21.33" width="10.67" height="16" fill="#cc092f"/><path d="M16 4.2c-1.6 0-2.6.9-2.6.9v4.6c0 1.8 1.4 2.8 2.6 3.4 1.2-.6 2.6-1.6 2.6-3.4V5.1s-1-.9-2.6-.9z" fill="#b07e28"/><path d="M14.5 6.2h3v3.4c0 .9-.7 1.5-1.5 1.9-.8-.4-1.5-1-1.5-1.9z" fill="#cc092f"/><path d="M16 6.9l.6 1.1-.6 1.6-.6-1.6z" fill="#ffd200"/></svg>'},{id:'fl_bih',c:'bandierina',r:'l',n:'Bosnia',v:'<svg viewBox="0 0 32 16" width="1.25em" height=".7em" aria-hidden="true" style="border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)"><rect width="32" height="16" fill="#002395"/><path d="M9.5 0H25.5V16Z" fill="#fecb00"/><path fill="#fff" d="M7.00,-0.45 L7.25,0.26 L8.00,0.28 L7.40,0.73 L7.62,1.45 L7.00,1.02 L6.38,1.45 L6.60,0.73 L6.00,0.28 L6.75,0.26Z M9.30,1.85 L9.55,2.56 L10.30,2.58 L9.70,3.03 L9.92,3.75 L9.30,3.32 L8.68,3.75 L8.90,3.03 L8.30,2.58 L9.05,2.56Z M11.60,4.15 L11.85,4.86 L12.60,4.88 L12.00,5.33 L12.22,6.05 L11.60,5.62 L10.98,6.05 L11.20,5.33 L10.60,4.88 L11.35,4.86Z M13.90,6.45 L14.15,7.16 L14.90,7.18 L14.30,7.63 L14.52,8.35 L13.90,7.92 L13.28,8.35 L13.50,7.63 L12.90,7.18 L13.65,7.16Z M16.20,8.75 L16.45,9.46 L17.20,9.48 L16.60,9.93 L16.82,10.65 L16.20,10.22 L15.58,10.65 L15.80,9.93 L15.20,9.48 L15.95,9.46Z M18.50,11.05 L18.75,11.76 L19.50,11.78 L18.90,12.23 L19.12,12.95 L18.50,12.52 L17.88,12.95 L18.10,12.23 L17.50,11.78 L18.25,11.76Z M20.80,13.35 L21.05,14.06 L21.80,14.08 L21.20,14.53 L21.42,15.25 L20.80,14.82 L20.18,15.25 L20.40,14.53 L19.80,14.08 L20.55,14.06Z"/></svg>'},
  {id:'mi_bomba',c:'mina',r:'c',n:'Bomba',v:'💣'},
  {id:'mi_bisc',c:'mina',r:'r',n:'Biscotto',v:'🍪'},
  {id:'mi_wa',c:'mina',r:'l',n:'WhatsApp',v:'<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="#25d366" d="M16 2.5a13.5 13.5 0 0 0-11.6 20.4L2.5 29.5l6.8-1.8A13.5 13.5 0 1 0 16 2.5z"/><path fill="#fff" d="M11.7 9.3c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.3 6.7 5.9 3.3 1.3 4 1 4.7 1 .7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.1-2.7z"/></svg>'}];
@@ -958,7 +968,7 @@ function grant(xp,cr){const before=prog.lvl;let crates=0,bonus=0;prog.xp+=xp;pro
   prog.crates+=crates;prog.cr+=bonus;saveProg();paintBag();if(prog.lvl!==before){shareGear();gearChanged();}
   return{xp,cr:cr+bonus,up:prog.lvl>before?prog.lvl:0,crates};}
 function rollItem(){let x=Math.random()*100,rr='c';for(const [k,r] of Object.entries(RAR)){if(x<r.w){rr=k;break;}x-=r.w;}
-  const pool=ITEMS.filter(i=>i.r===rr);return pool[Math.floor(Math.random()*pool.length)];}
+  const pool=ITEMS.filter(i=>i.r===rr&&!i.x);return pool[Math.floor(Math.random()*pool.length)];}
 // what other players see
 function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||'',fl:prog.eq.bandierina||'',mi:prog.eq.mina||''};}
 function shareGear(){if(net.on)net.send({t:'gear',from:net.me,...myGear()});}
@@ -1086,6 +1096,63 @@ function renderOpps(only){const box=$('opps');
       const tk=cls.split(' '),sk=tk.includes('f')&&!tk.includes('o')?skF:tk.includes('m')?skM:'';if(sk)cls+=' sk';
       cls=cls.trim();if(c.className!==cls)c.className=cls;const h=sk||String(t);if(c.dataset.h!==h){c.dataset.h=h;if(sk)c.innerHTML=sk;else c.textContent=t;}}});
   [...box.children].forEach(c=>{if(!ids.includes(c.dataset.id))c.remove();});}
+
+// ---------- pong per chi è esploso ----------
+const PG={W:.24,PY:.93,CY:.07,R:.022};
+const PONG={on:false,cv:null,b:null,p:.5,c:.5,s:0,best:0,tx:null,kd:0,raf:0,last:0,sent:0,miss:0,help:3};
+function pongAvail(){return mode==='vs'&&!!match&&!match.over&&!match.spect&&S.over===2;}
+function pongUI(){const b=$('pongBtn');if(!b)return;const av=pongAvail();if(PONG.on&&!av)pongStop();b.hidden=!av;b.textContent=T(PONG.on?'pongClose':'pongOpen');}
+function pongServe(dir){const a=(Math.random()*.8-.4);PONG.b={x:.5,y:.45,vx:Math.sin(a)*.45,vy:(dir||1)*.5};}
+function pongCanvas(host){let cv=host.querySelector(':scope>.pongc');if(!cv){cv=document.createElement('canvas');cv.className='pongc';host.append(cv);}
+  const d=Math.min(2,devicePixelRatio||1),w=host.clientWidth,h=host.clientHeight;if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}return cv;}
+function pongDraw(cv,st,mine){const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,m=Math.min(W,H);ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='rgba(12,22,14,.86)';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,248,236,.25)';ctx.setLineDash([m*.03,m*.03]);ctx.lineWidth=Math.max(2,m*.008);ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,248,236,.16)';ctx.font=`700 ${Math.round(m*.32)}px system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(st.s),W/2,H/2);
+  ctx.fillStyle='rgba(255,248,236,.75)';ctx.font=`600 ${Math.round(Math.max(11,m*.045))}px system-ui,sans-serif`;ctx.fillText(T('pongBest',st.best||0),W/2,H/2+m*.2);
+  const pw=PG.W*W,ph=Math.max(6,H*.025);ctx.fillStyle='#e5452e';ctx.fillRect(st.c*W-pw/2,PG.CY*H-ph/2,pw,ph);
+  ctx.fillStyle='#ffd24a';ctx.fillRect(st.p*W-pw/2,PG.PY*H-ph/2,pw,ph);
+  if(st.b){const r=Math.max(4,PG.R*W);ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=r*1.5;ctx.beginPath();ctx.arc(st.b.x*W,st.b.y*H,r,0,6.283);ctx.fill();ctx.shadowBlur=0;}
+  if(st.miss){ctx.fillStyle='#ff8474';ctx.font=`700 ${Math.round(Math.max(14,m*.07))}px system-ui,sans-serif`;ctx.fillText(T('pongMiss'),W/2,H*.3);}
+  else if(mine&&PONG.help>0){ctx.fillStyle='rgba(255,248,236,.85)';ctx.font=`600 ${Math.round(Math.max(11,m*.042))}px system-ui,sans-serif`;ctx.fillText(T('pongHelp'),W/2,H*.3);}}
+function pongStart(){if(PONG.on||!pongAvail())return;ac();const host=$('housing').querySelector('.scroll');const cv=pongCanvas(host);PONG.cv=cv;PONG.on=true;PONG.s=0;PONG.p=.5;PONG.c=.5;PONG.tx=null;PONG.kd=0;PONG.miss=0;PONG.help=3;pongServe(1);
+  const mv=e=>{const r=cv.getBoundingClientRect();PONG.tx=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));};
+  cv.onpointermove=mv;cv.onpointerdown=e=>{mv(e);try{cv.setPointerCapture(e.pointerId);}catch(x){}};
+  PONG.last=0;cancelAnimationFrame(PONG.raf);PONG.raf=requestAnimationFrame(pongLoop);pongUI();pongSend(true);}
+function pongStop(){if(!PONG.on)return;PONG.on=false;cancelAnimationFrame(PONG.raf);if(PONG.cv)PONG.cv.remove();PONG.cv=null;pongSend(true);pongUI();}
+function pongSend(force){if(!net.on||!match)return;const now=Date.now();if(!force&&now-PONG.sent<120)return;PONG.sent=now;const r=v=>Math.round(v*1000)/1000,b=PONG.b||{x:.5,y:.5,vx:0,vy:0};
+  net.fast({t:'pong',from:net.me,id:match.id,on:PONG.on?1:0,b:[r(b.x),r(b.y),r(b.vx),r(b.vy)],p:r(PONG.p),c:r(PONG.c),s:PONG.s,best:PONG.best,miss:PONG.miss>0?1:0});}
+function pongWin(){if(prog.inv.includes('ti_jpong'))return;prog.inv.push('ti_jpong');saveProg();toast(T('t_jpong'));party(170,['#ffd24a','#fff8ec','#e5452e']);sfx.win();renderBag();}
+function pongLoop(t){if(!PONG.on)return;PONG.raf=requestAnimationFrame(pongLoop);const dt=Math.min(.04,(t-(PONG.last||t))/1000);PONG.last=t;
+  if(!pongAvail()){pongStop();return;}const cv=pongCanvas(PONG.cv.parentElement);PONG.cv=cv;PONG.help=Math.max(0,PONG.help-dt);
+  if(PONG.kd)PONG.tx=Math.max(0,Math.min(1,(PONG.tx==null?PONG.p:PONG.tx)+PONG.kd*1.3*dt));
+  if(PONG.tx!=null){const d=PONG.tx-PONG.p,mx=3*dt;PONG.p+=Math.max(-mx,Math.min(mx,d));}
+  PONG.p=Math.max(PG.W/2,Math.min(1-PG.W/2,PONG.p));
+  const b=PONG.b;if(PONG.miss>0){PONG.miss-=dt;if(PONG.miss<=0){PONG.miss=0;PONG.s=0;pongServe(1);}}
+  else{const sp=Math.hypot(b.vx,b.vy);
+    {const d=b.x-PONG.c,mx=(1.1+sp*.9)*dt;PONG.c+=Math.max(-mx,Math.min(mx,d));PONG.c=Math.max(PG.W/2,Math.min(1-PG.W/2,PONG.c));}
+    b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.x<PG.R){b.x=PG.R;b.vx=Math.abs(b.vx);}else if(b.x>1-PG.R){b.x=1-PG.R;b.vx=-Math.abs(b.vx);}
+    if(b.vy<0&&b.y-PG.R<=PG.CY+.012){b.y=PG.CY+.012+PG.R;b.vy=Math.abs(b.vy);if(Math.abs(b.x-PONG.c)<=PG.W/2+PG.R)tone(300,.05,'square',.05);}
+    if(b.vy>0&&b.y+PG.R>=PG.PY-.012&&b.y<PG.PY+.02){
+      if(Math.abs(b.x-PONG.p)<=PG.W/2+PG.R){const off=(b.x-PONG.p)/(PG.W/2),ns=Math.min(1.9,sp*1.035+.01);
+        b.vx=off*.75*ns;b.vy=-Math.sqrt(Math.max(.05,ns*ns-b.vx*b.vx));b.y=PG.PY-.012-PG.R;PONG.s++;if(PONG.s>PONG.best)PONG.best=PONG.s;tone(520+Math.min(PONG.s,60)*8,.06,'square',.06);
+        if(PONG.s>=99)pongWin();pongSend(true);}}
+    if(b.y>1.06){PONG.miss=1.2;noise(.25,.25);pongSend(true);}}
+  pongDraw(cv,{b:PONG.miss>0?null:b,p:PONG.p,c:PONG.c,s:PONG.s,best:PONG.best,miss:PONG.miss>0},true);pongSend(false);}
+let pvRaf=0;
+function pongViewKick(){if(!pvRaf)pvRaf=requestAnimationFrame(pongView);}
+function pongView(){pvRaf=0;let any=false;const now=Date.now();
+  document.querySelectorAll('.oppb').forEach(card=>{const p=net.players.get(card.dataset.id),pg=p&&p.pong,host=card.querySelector('.scroll');if(!host)return;
+    const live=pg&&pg.on&&now-pg.at<2500&&match&&!match.over;
+    if(!live){const c=host.querySelector(':scope>.pongc');if(c)c.remove();return;}any=true;
+    const dt=Math.min(.12,(now-pg.at)/1000);let x=pg.b[0]+pg.b[2]*dt,y=pg.b[1]+pg.b[3]*dt;if(x<PG.R)x=2*PG.R-x;if(x>1-PG.R)x=2*(1-PG.R)-x;
+    pongDraw(pongCanvas(host),{b:pg.miss?null:{x,y},p:pg.p,c:pg.c,s:pg.s,best:pg.best,miss:pg.miss},false);});
+  if(any)pvRaf=requestAnimationFrame(pongView);}
+$('pongBtn').onclick=()=>{if(PONG.on)pongStop();else pongStart();};
+addEventListener('keydown',e=>{if(!PONG.on)return;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){PONG.kd=-1;e.preventDefault();}else if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){PONG.kd=1;e.preventDefault();}});
+addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))PONG.kd=0;});
+setInterval(pongUI,400);
 
 // ---------- chat ----------
 const chatLog=[];let lastChat=0;
