@@ -565,7 +565,7 @@ if(DISCORD){document.documentElement.classList.add('discord');
     if(typeof applyIdentity==='function')applyIdentity();});
   try{const to=document.referrer?new URL(document.referrer).origin:'*';(window.parent.opener||window.parent).postMessage([0,{v:1,encoding:'json',client_id:location.hostname.split('.')[0],frame_id:QS.get('frame_id')}],to);}catch(e){}}
 // same Discord activity = same room
-function discordRoom(){let h=2166136261;for(const ch of QS.get('instance_id')||'')h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;let c='';for(let i=0;i<6;i++){c+=ALPH[h%ALPH.length];h=Math.floor(h/ALPH.length)^Math.imul(h,2654435761)>>>0;}return c;}
+function discordRoom(){let h=2166136261;for(const ch of QS.get('instance_id')||'')h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;let c='';for(let i=0;i<6;i++){c+=ALPH[h%ALPH.length];h=(Math.imul(h,2654435761)^(h>>>13))>>>0;}return c;}
 const CH=64000;
 let myName='';try{myName=cleanName(localStorage.getItem('cm-name'));}catch(e){}
 $('mpName').value=myName;
