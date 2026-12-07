@@ -341,9 +341,20 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .fr-rainbow{animation:frrb 2.4s linear infinite}
 @keyframes frrb{0%,100%{box-shadow:0 0 0 3px #ff3d7f,0 0 12px #ff3d7f}33%{box-shadow:0 0 0 3px #ffd24a,0 0 12px #ffd24a}66%{box-shadow:0 0 0 3px #3bd1ff,0 0 12px #3bd1ff}}
 .fr-fire{animation:frfire .8s ease-in-out infinite}
+.fr-neon{animation:frneon 1.6s ease-in-out infinite}
+@keyframes frneon{0%,100%{box-shadow:0 0 0 3px #ff3df0,0 0 8px #ff3df0}50%{box-shadow:0 0 0 3px #ff8cf7,0 0 18px 3px #ff3df0}}
+.fr-ice{animation:frice 2.2s ease-in-out infinite}
+@keyframes frice{0%,100%{box-shadow:0 0 0 3px #bff4ff,0 0 0 6px #4cc9ff,0 0 12px #9ae8ff}50%{box-shadow:0 0 0 3px #ffffff,0 0 0 6px #7fdcff,0 0 22px 4px #c8f6ff}}
+.fr-tox{animation:frtox 1.2s ease-in-out infinite}
+@keyframes frtox{0%,100%{box-shadow:0 0 0 3px #7dff3a,0 0 10px 2px #3aff6a}50%{box-shadow:0 0 0 4px #c6ff3a,0 0 22px 6px #46ff2e,0 6px 14px #2bd14a}}
+.fr-gal{animation:frgal 3s linear infinite}
+@keyframes frgal{0%,100%{box-shadow:0 0 0 3px #7a3dff,4px 0 14px 3px #ff3d9a,-4px 0 14px 3px #3d8bff,0 0 0 6px #1a0b3d}25%{box-shadow:0 0 0 3px #3d8bff,0 4px 14px 3px #7a3dff,0 -4px 14px 3px #ff3d9a,0 0 0 6px #1a0b3d}50%{box-shadow:0 0 0 3px #ff3d9a,-4px 0 14px 3px #3d8bff,4px 0 14px 3px #7a3dff,0 0 0 6px #1a0b3d}75%{box-shadow:0 0 0 3px #b06bff,0 -4px 14px 3px #3d8bff,0 4px 14px 3px #ff3d9a,0 0 0 6px #1a0b3d}}
+.fr-zap{animation:frzap 1.1s steps(1) infinite}
+@keyframes frzap{0%,40%,60%,100%{box-shadow:0 0 0 3px #4da3ff,0 0 10px #4da3ff}45%{box-shadow:0 0 0 4px #ffffff,0 0 26px 8px #8cc8ff}52%{box-shadow:0 0 0 3px #fff36b,0 0 18px 4px #4da3ff}80%{box-shadow:0 0 0 3px #ffffff,0 0 20px 5px #6fb8ff}}
+.emo svg{display:block}
 @keyframes frfire{0%,100%{box-shadow:0 0 0 3px #ff5a1f,0 0 10px 2px #ff9a1f,0 -4px 14px #ffd24a}50%{box-shadow:0 0 0 3px #ffb21f,0 0 16px 4px #ff5a1f,0 -7px 20px #ff3d1f}}
 @media(max-width:640px){.topr{flex-wrap:wrap!important}.topr .name{flex:1 1 150px!important}.bagb span{display:none}.it{width:86px}.crate{font-size:80px}}
-@media(prefers-reduced-motion:reduce){.bagb i,.crate,.fr-rainbow,.fr-fire{animation:none}}
+@media(prefers-reduced-motion:reduce){.bagb i,.crate,.fr-rainbow,.fr-fire,.fr-neon,.fr-ice,.fr-tox,.fr-gal,.fr-zap{animation:none}}
 </style>
 </head>
 <body>
@@ -897,18 +908,14 @@ const ITEMS=[
  {id:'ti_alb',c:'titolo',r:'c',n:'Albanese'},{id:'ti_mac',c:'titolo',r:'c',n:'Macedone'},{id:'ti_bul',c:'titolo',r:'c',n:'Bulgaro'},{id:'ti_gre',c:'titolo',r:'c',n:'Greco'},{id:'ti_kos',c:'titolo',r:'c',n:'Kosovaro'},
  {id:'ti_mol',c:'titolo',r:'r',n:'Moldavo'},{id:'ti_goff',c:'titolo',r:'r',n:'Goffred Eptins'},
  {id:'ti_bos',c:'titolo',r:'l',n:'Bosniaco'},{id:'ti_navi',c:'titolo',r:'l',n:'Navi Moldavia'},
- {id:'co_verde',c:'cornice',r:'c',n:'Verde prato',v:'#5bd16b'},{id:'co_blu',c:'cornice',r:'c',n:'Blu notte',v:'#3b6cff'},
- {id:'co_oro',c:'cornice',r:'r',n:'Oro',v:'#ffd24a'},{id:'co_bih',c:'cornice',r:'r',n:'Bosnia',v:'bih'},
- {id:'co_arc',c:'cornice',r:'e',n:'Arcobaleno',v:'rainbow'},
- {id:'co_fuoco',c:'cornice',r:'l',n:'Fuoco',v:'fire'},
+ {id:'co_verde',c:'cornice',r:'c',n:'Verde prato',v:'#5bd16b'},{id:'co_blu',c:'cornice',r:'c',n:'Blu notte',v:'#3b6cff'},{id:'co_rosso',c:'cornice',r:'c',n:'Rosso',v:'#ff4d4d'},{id:'co_bianco',c:'cornice',r:'c',n:'Bianco',v:'#f4efe4'},
+ {id:'co_oro',c:'cornice',r:'r',n:'Oro',v:'#ffd24a'},{id:'co_bih',c:'cornice',r:'r',n:'Bosnia',v:'bih'},{id:'co_neon',c:'cornice',r:'r',n:'Neon',v:'neon'},
+ {id:'co_arc',c:'cornice',r:'e',n:'Arcobaleno',v:'rainbow'},{id:'co_ice',c:'cornice',r:'e',n:'Ghiaccio',v:'ice'},{id:'co_tox',c:'cornice',r:'e',n:'Tossico',v:'tox'},
+ {id:'co_fuoco',c:'cornice',r:'l',n:'Fuoco',v:'fire'},{id:'co_gal',c:'cornice',r:'l',n:'Galassia',v:'gal'},{id:'co_zap',c:'cornice',r:'l',n:'Fulmine',v:'zap'},
  {id:'fl_pin',c:'bandierina',r:'c',n:'Puntina',v:'📍'},{id:'fl_x',c:'bandierina',r:'c',n:'Croce',v:'❌'},
- {id:'fl_star',c:'bandierina',r:'r',n:'Stella',v:'⭐'},
- {id:'fl_pollo',c:'bandierina',r:'e',n:'Pollo',v:'🐔'},
- {id:'fl_cor',c:'bandierina',r:'l',n:'Corona',v:'👑'},
- {id:'mi_bomba',c:'mina',r:'c',n:'Bomba',v:'💣'},{id:'mi_patata',c:'mina',r:'c',n:'Patata',v:'🥔'},
- {id:'mi_cacca',c:'mina',r:'r',n:'Cacca',v:'💩'},
- {id:'mi_din',c:'mina',r:'e',n:'Dinamite',v:'🧨'},
- {id:'mi_nuc',c:'mina',r:'l',n:'Nucleare',v:'☢️'}];
+ {id:'fl_mel',c:'bandierina',r:'r',n:'Melanzana',v:'🍆'},
+ {id:'mi_bisc',c:'mina',r:'r',n:'Biscotto',v:'🍪'},
+ {id:'mi_wa',c:'mina',r:'l',n:'WhatsApp',v:'<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="#25d366" d="M16 2.5a13.5 13.5 0 0 0-11.6 20.4L2.5 29.5l6.8-1.8A13.5 13.5 0 1 0 16 2.5z"/><path fill="#fff" d="M11.7 9.3c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.3 6.7 5.9 3.3 1.3 4 1 4.7 1 .7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.1-2.7z"/></svg>'}];
 const ITEM=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
 const CRATE_COST=100,DUP_BACK=20;
 let prog={xp:0,lvl:1,cr:0,crates:1,inv:[],eq:{}};
@@ -930,7 +937,7 @@ function shareGear(){if(net.on)net.send({t:'gear',from:net.me,...myGear()});}
 function gearOf(id){if(id===net.me||id==='me')return myGear();const p=net.players.get(id);return p&&p.gear||null;}
 function gearTxt(id){const g=gearOf(id);if(!g)return '';return ` · Lv ${g.lv}`+(ITEM[g.ti]?' · '+ITEM[g.ti].n:'');}
 function frameOf(id){const g=gearOf(id);return g&&ITEM[g.co]?ITEM[g.co].v:'';}
-function paintFrame(el,v){el.classList.remove('fr','fr-bih','fr-rainbow','fr-fire');el.style.removeProperty('--frc');if(!v)return;
+function paintFrame(el,v){[...el.classList].filter(c=>c==='fr'||c.startsWith('fr-')).forEach(c=>el.classList.remove(c));el.style.removeProperty('--frc');if(!v)return;
   if(v[0]==='#'){el.classList.add('fr');el.style.setProperty('--frc',v);}else el.classList.add('fr-'+v);}
 function gearChanged(){renderLobby();renderOpps();applyView();renderChat();}
 // my own board
