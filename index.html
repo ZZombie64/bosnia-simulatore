@@ -299,7 +299,10 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .winfx strong{background:rgba(27,18,10,.78);padding:6px 20px;border-radius:20px;max-width:92vw}
 @media(max-width:640px){.res{padding:16px}.res h2{font-size:24px}.res .row button{flex:1 1 100%}.winfx .pic{width:min(60vw,260px)}.oppb .hd{font-size:17px}.lobby .link{flex-wrap:wrap}}
 /* progress: level, credits, crates, inventory */
-.bgmb{font-size:20px;padding:4px 9px}.bgmb[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.bgmb{font-size:20px;padding:4px 9px}.bgmb.off{opacity:.5}.bgmw{position:relative;flex:none}
+.bgmpop{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;display:grid;gap:10px;min-width:200px;padding:12px 14px;border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.35);border:2px solid var(--line)}
+.bgmpop[hidden]{display:none}.bgmpop input{width:100%;accent-color:var(--red)}.bgmpop .sec{min-height:40px}
+@media(max-width:640px){.bgmpop{left:0;transform:none}}
 .bagb{display:flex;align-items:center;gap:6px;min-height:42px;border:0;border-radius:12px;background:var(--panel2);color:var(--cream);padding:4px 10px;font-weight:700;position:relative;flex:none}
 .bagb b{background:var(--sun);color:#3a2a10;border-radius:8px;padding:0 7px;font-size:14px}
 .bagb span{font-size:14px;white-space:nowrap}
@@ -374,7 +377,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
   </div>
   <div class="topr">
     <button class="pfp" id="pfpBtn" data-ia="pfpPick" data-it="pfpPick"></button><input type="file" id="pfpFile" accept="image/*" hidden><button class="pfpx" id="pfpReset" hidden data-ia="pfpReset" data-it="pfpReset">↺</button>
-    <button class="bagb bgmb" id="bgmBtn" aria-pressed="true" data-ia="bgm" data-it="bgm">🎵</button>
+    <span class="bgmw"><button class="bagb bgmb" id="bgmBtn" aria-expanded="false" data-ia="bgm" data-it="bgm">🎵</button><div class="bgmpop" id="bgmPop" hidden><b data-i="bgm"></b><input type="range" id="bgmVolR" min="0" max="1" step="0.05" data-ia="volume"><button class="sec" id="bgmTog"></button></div></span>
     <button class="bagb" id="bagBtn" data-ia="bagOpen" data-it="bagOpen"><b id="bagLv">Lv 1</b><span id="bagCr">🪙 0</span><i id="bagDot" hidden></i></button>
     <input id="mpName" class="inp name" maxlength="20" data-ip="namePh" data-ia="namePh" autocomplete="nickname">
     <div class="langs" role="group" data-ia="langLabel">
@@ -507,7 +510,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   sndUp:'Carica suono o MP4',sndClear:'Togli il mio suono',audioOn:'Audio attivo',audioOff:'Audio spento',volume:'Volume',sbEmpty:'Carica un suono, o un video MP4 da cui prendo solo l’audio: diventa un pulsante, e quando lo premi lo sentono tutti nella stanza. Tasti 1–4 per suonarli.',
   mySound:'Il mio suono',aSound:'un suono',soundWord:'suono',t_clickAudio:'Clicca una volta sulla pagina per sentire i suoni',t_played:(n,w)=>`${n} ha suonato ${w}`,yourSound:'il tuo suono',
   t_extract:'Prendo l’audio dal video…',t_sndOk:'Suono caricato: premi il tuo pulsante per farlo sentire a tutti',t_silent:'Questo video non ha audio.',t_noVidAudio:'Non riesco a prendere l’audio da questo video.',t_notSound:'Quel file non è un suono né un video.',t_badSound:'Non riesco a leggere questo suono.',t_fmt:'Questo formato audio non si riesce a suonare. Prova un mp3.',
-  bgm:'Musica di sottofondo',bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
+  bgm:'Musica di sottofondo',bgmOn:'Spegni musica',bgmOff:'Accendi musica',bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
   crHave:n=>n===1?'Hai 1 cassa':`Hai ${n} casse`,crOpen:'Apri una cassa',crBuy:n=>`Compra cassa · ${n} 🪙`,crHint:'Giocando guadagni XP e crediti 🪙. Ogni livello ti regala una cassa.',
   crNoMoney:'Non hai abbastanza crediti',crGot:'Hai trovato',crDup:n=>`Ce l’avevi già: +${n} 🪙`,crAgain:'Apri un’altra',equip:'Usalo',inUse:'In uso',none:'Nessuno',
   invHint:'Titolo e cornice li vedono tutti. Bandierina e mina le vedi sul tuo campo.',
@@ -532,7 +535,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   sndUp:'Upload sound or MP4',sndClear:'Remove my sound',audioOn:'Sound on',audioOff:'Sound off',volume:'Volume',sbEmpty:'Upload a sound, or an MP4 video (only its audio is used): it becomes a button, and when you press it everyone in the room hears it. Keys 1–4 play them.',
   mySound:'My sound',aSound:'a sound',soundWord:'sound',t_clickAudio:'Click the page once to hear sounds',t_played:(n,w)=>`${n} played ${w}`,yourSound:'your sound',
   t_extract:'Taking the audio from the video…',t_sndOk:'Sound loaded: press your button to play it for everyone',t_silent:'This video has no audio.',t_noVidAudio:'Couldn’t get the audio from this video.',t_notSound:'That file is not a sound or a video.',t_badSound:'Couldn’t read this sound.',t_fmt:'This audio format can’t be played. Try an mp3.',
-  bgm:'Background music',bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
+  bgm:'Background music',bgmOn:'Turn music off',bgmOff:'Turn music on',bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
   crHave:n=>n===1?'You have 1 crate':`You have ${n} crates`,crOpen:'Open a crate',crBuy:n=>`Buy crate · ${n} 🪙`,crHint:'Playing earns XP and credits 🪙. Every level gives you a crate.',
   crNoMoney:'Not enough credits',crGot:'You got',crDup:n=>`Already owned: +${n} 🪙`,crAgain:'Open another',equip:'Use it',inUse:'In use',none:'None',
   invHint:'Everyone sees your title and frame. Flag and mine show on your own board.',
@@ -562,10 +565,10 @@ try{muted=localStorage.getItem('cm-mute')==='1';const v=parseFloat(localStorage.
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC;}
 addEventListener('pointerdown',()=>ac(),{once:true});
 // ---------- musica di sottofondo ----------
-let bgmOn=true;try{bgmOn=localStorage.getItem('cm-bgm')!=='0';}catch(e){}
+let bgmOn=true,bgmLvl=.5;try{bgmOn=localStorage.getItem('cm-bgm')!=='0';const v=parseFloat(localStorage.getItem('cm-bgmv'));if(v>=0&&v<=1)bgmLvl=v;}catch(e){}
 const bgmEl=new Audio('bgm.mp3');bgmEl.loop=true;bgmEl.preload='none';
-function bgmVol(){bgmEl.volume=Math.max(0,Math.min(1,bgmOn&&!muted?.45*vol:0));}
-function bgmStart(){if(!bgmOn)return;bgmVol();const p=bgmEl.play();if(p)p.catch(()=>{});}
+function bgmVol(){bgmEl.volume=Math.max(0,Math.min(1,bgmOn&&!muted?bgmLvl*vol:0));}
+function bgmStart(){if(!bgmOn||bgmLvl<=0)return;bgmVol();const p=bgmEl.play();if(p)p.catch(()=>{});}
 function bgmStop(){bgmEl.pause();}
 addEventListener('pointerdown',()=>bgmStart(),{once:true});addEventListener('keydown',()=>bgmStart(),{once:true});
 function tone(f,d,type,v,when,slide){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((v||.2)*vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);}
@@ -992,8 +995,14 @@ function openCrate(){if(spinning||prog.crates<1)return;ac();prog.crates--;const 
   setTimeout(()=>{strip.children[K].classList.add('won');
     if(win.r==='e'||win.r==='l'){party(140,[RAR[win.r].col,'#fff8ec','#ffd24a']);sfx.win();}else sfx.flag();
     setTimeout(()=>{spinning=false;lastWin={id:win.id,dup};paintBag();},1300);},dur*1000+100);}
-$('bgmBtn').setAttribute('aria-pressed',String(bgmOn));
-$('bgmBtn').onclick=()=>{bgmOn=!bgmOn;$('bgmBtn').setAttribute('aria-pressed',String(bgmOn));try{localStorage.setItem('cm-bgm',bgmOn?'1':'0');}catch(e){}if(bgmOn)bgmStart();else bgmStop();};
+function bgmUI(){const off=!bgmOn||bgmLvl<=0;$('bgmBtn').textContent=off?'🔇':'🎵';$('bgmBtn').classList.toggle('off',off);$('bgmTog').textContent=T(off?'bgmOff':'bgmOn');$('bgmVolR').value=bgmLvl;}
+function bgmSave(){try{localStorage.setItem('cm-bgm',bgmOn?'1':'0');localStorage.setItem('cm-bgmv',String(bgmLvl));}catch(e){}}
+$('bgmBtn').onclick=e=>{e.stopPropagation();const h=!$('bgmPop').hidden;$('bgmPop').hidden=h;$('bgmBtn').setAttribute('aria-expanded',String(!h));bgmUI();};
+$('bgmPop').onclick=e=>e.stopPropagation();
+document.addEventListener('click',()=>{if(!$('bgmPop').hidden){$('bgmPop').hidden=true;$('bgmBtn').setAttribute('aria-expanded','false');}});
+$('bgmVolR').oninput=e=>{bgmLvl=+e.target.value;if(bgmLvl>0&&!bgmOn)bgmOn=true;bgmVol();if(bgmLvl>0)bgmStart();else bgmStop();bgmSave();bgmUI();};
+$('bgmTog').onclick=()=>{if(bgmOn&&bgmLvl>0)bgmOn=false;else{bgmOn=true;if(bgmLvl<=0)bgmLvl=.5;}bgmVol();if(bgmOn)bgmStart();else bgmStop();bgmSave();bgmUI();};
+bgmUI();
 $('bagBtn').onclick=()=>{$('bag').hidden=false;renderBag();};
 $('bagClose').onclick=()=>{if(!spinning){$('bag').hidden=true;lastWin=null;}};
 $('bag').onclick=e=>{if(e.target===$('bag'))$('bagClose').onclick();};
@@ -1356,7 +1365,7 @@ addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('d
     else toast(T('t_dropWhat'));}});
 
 // ---------- lingua ----------
-function applyLang(){document.documentElement.lang=lang;document.title=T('title');document.body.dataset.drop=T('dropHint');
+function applyLang(){document.documentElement.lang=lang;if($('bgmTog'))bgmUI();document.title=T('title');document.body.dataset.drop=T('dropHint');
   document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=T(e.dataset.i);});
   document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=T(e.dataset.ip);});
   document.querySelectorAll('[data-ia]').forEach(e=>{e.setAttribute('aria-label',T(e.dataset.ia));});
