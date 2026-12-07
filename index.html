@@ -299,6 +299,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .winfx strong{background:rgba(27,18,10,.78);padding:6px 20px;border-radius:20px;max-width:92vw}
 @media(max-width:640px){.res{padding:16px}.res h2{font-size:24px}.res .row button{flex:1 1 100%}.winfx .pic{width:min(60vw,260px)}.oppb .hd{font-size:17px}.lobby .link{flex-wrap:wrap}}
 /* progress: level, credits, crates, inventory */
+.bgmb{font-size:20px;padding:4px 9px}.bgmb[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .bagb{display:flex;align-items:center;gap:6px;min-height:42px;border:0;border-radius:12px;background:var(--panel2);color:var(--cream);padding:4px 10px;font-weight:700;position:relative;flex:none}
 .bagb b{background:var(--sun);color:#3a2a10;border-radius:8px;padding:0 7px;font-size:14px}
 .bagb span{font-size:14px;white-space:nowrap}
@@ -373,6 +374,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
   </div>
   <div class="topr">
     <button class="pfp" id="pfpBtn" data-ia="pfpPick" data-it="pfpPick"></button><input type="file" id="pfpFile" accept="image/*" hidden><button class="pfpx" id="pfpReset" hidden data-ia="pfpReset" data-it="pfpReset">↺</button>
+    <button class="bagb bgmb" id="bgmBtn" aria-pressed="true" data-ia="bgm" data-it="bgm">🎵</button>
     <button class="bagb" id="bagBtn" data-ia="bagOpen" data-it="bagOpen"><b id="bagLv">Lv 1</b><span id="bagCr">🪙 0</span><i id="bagDot" hidden></i></button>
     <input id="mpName" class="inp name" maxlength="20" data-ip="namePh" data-ia="namePh" autocomplete="nickname">
     <div class="langs" role="group" data-ia="langLabel">
@@ -505,7 +507,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   sndUp:'Carica suono o MP4',sndClear:'Togli il mio suono',audioOn:'Audio attivo',audioOff:'Audio spento',volume:'Volume',sbEmpty:'Carica un suono, o un video MP4 da cui prendo solo l’audio: diventa un pulsante, e quando lo premi lo sentono tutti nella stanza. Tasti 1–4 per suonarli.',
   mySound:'Il mio suono',aSound:'un suono',soundWord:'suono',t_clickAudio:'Clicca una volta sulla pagina per sentire i suoni',t_played:(n,w)=>`${n} ha suonato ${w}`,yourSound:'il tuo suono',
   t_extract:'Prendo l’audio dal video…',t_sndOk:'Suono caricato: premi il tuo pulsante per farlo sentire a tutti',t_silent:'Questo video non ha audio.',t_noVidAudio:'Non riesco a prendere l’audio da questo video.',t_notSound:'Quel file non è un suono né un video.',t_badSound:'Non riesco a leggere questo suono.',t_fmt:'Questo formato audio non si riesce a suonare. Prova un mp3.',
-  bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
+  bgm:'Musica di sottofondo',bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
   crHave:n=>n===1?'Hai 1 cassa':`Hai ${n} casse`,crOpen:'Apri una cassa',crBuy:n=>`Compra cassa · ${n} 🪙`,crHint:'Giocando guadagni XP e crediti 🪙. Ogni livello ti regala una cassa.',
   crNoMoney:'Non hai abbastanza crediti',crGot:'Hai trovato',crDup:n=>`Ce l’avevi già: +${n} 🪙`,crAgain:'Apri un’altra',equip:'Usalo',inUse:'In uso',none:'Nessuno',
   invHint:'Titolo e cornice li vedono tutti. Bandierina e mina le vedi sul tuo campo.',
@@ -530,7 +532,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   sndUp:'Upload sound or MP4',sndClear:'Remove my sound',audioOn:'Sound on',audioOff:'Sound off',volume:'Volume',sbEmpty:'Upload a sound, or an MP4 video (only its audio is used): it becomes a button, and when you press it everyone in the room hears it. Keys 1–4 play them.',
   mySound:'My sound',aSound:'a sound',soundWord:'sound',t_clickAudio:'Click the page once to hear sounds',t_played:(n,w)=>`${n} played ${w}`,yourSound:'your sound',
   t_extract:'Taking the audio from the video…',t_sndOk:'Sound loaded: press your button to play it for everyone',t_silent:'This video has no audio.',t_noVidAudio:'Couldn’t get the audio from this video.',t_notSound:'That file is not a sound or a video.',t_badSound:'Couldn’t read this sound.',t_fmt:'This audio format can’t be played. Try an mp3.',
-  bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
+  bgm:'Background music',bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
   crHave:n=>n===1?'You have 1 crate':`You have ${n} crates`,crOpen:'Open a crate',crBuy:n=>`Buy crate · ${n} 🪙`,crHint:'Playing earns XP and credits 🪙. Every level gives you a crate.',
   crNoMoney:'Not enough credits',crGot:'You got',crDup:n=>`Already owned: +${n} 🪙`,crAgain:'Open another',equip:'Use it',inUse:'In use',none:'None',
   invHint:'Everyone sees your title and frame. Flag and mine show on your own board.',
@@ -559,6 +561,27 @@ let AC=null,muted=false,vol=.8;
 try{muted=localStorage.getItem('cm-mute')==='1';const v=parseFloat(localStorage.getItem('cm-vol'));if(v>=0&&v<=1)vol=v;}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC;}
 addEventListener('pointerdown',()=>ac(),{once:true});
+// ---------- musica di sottofondo (note MIDI suonate con un piccolo synth) ----------
+let bgmOn=true;try{bgmOn=localStorage.getItem('cm-bgm')!=='0';}catch(e){}
+const BGM={notes:null,len:0,t0:0,i:0,timer:null,out:null};
+function bgmGain(){return bgmOn&&!muted?.55*vol:0;}
+function bgmOut(a){if(BGM.out)return BGM.out;const g=a.createGain(),lp=a.createBiquadFilter(),d=a.createDelay(),fb=a.createGain(),wet=a.createGain();
+  lp.type='lowpass';lp.frequency.value=2400;d.delayTime.value=.24;fb.gain.value=.3;wet.gain.value=.25;g.gain.value=bgmGain();
+  g.connect(lp);lp.connect(a.destination);lp.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(a.destination);return BGM.out=g;}
+function bgmNote(a,out,t,d,p,v){const f=440*2**((p-69)/12),bass=p<48,amp=(v/127)*(bass?.3:.16),g=a.createGain(),end=t+Math.max(d,.1);
+  const o1=a.createOscillator();o1.type='triangle';o1.frequency.value=f;o1.connect(g);
+  let o2=null;if(!bass){o2=a.createOscillator();o2.type='square';o2.frequency.value=f;const g2=a.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(amp*.45,t+.15);g.gain.setValueAtTime(amp*.45,end);g.gain.exponentialRampToValueAtTime(.0001,end+.18);
+  g.connect(out);o1.start(t);o1.stop(end+.2);if(o2){o2.start(t);o2.stop(end+.2);}}
+function bgmTick(){const a=AC,N=BGM.notes;if(!a||!N||!BGM.out)return;const now=a.currentTime,ahead=now+1.2;
+  for(;;){if(BGM.i>=N.length){BGM.i=0;BGM.t0+=BGM.len;}const k=BGM.i,t=BGM.t0+N[k]/100;if(t>ahead)break;
+    if(t>=now-.05)bgmNote(a,BGM.out,t,N[k+1]/100,N[k+2],N[k+3]);BGM.i+=4;}}
+function bgmStart(){if(!bgmOn||BGM.timer)return;const a=ac();if(!a)return;
+  const go=()=>{if(BGM.timer||!bgmOn)return;bgmOut(a);BGM.t0=a.currentTime+.3;BGM.i=0;BGM.timer=setInterval(bgmTick,200);bgmTick();};
+  if(BGM.notes)go();else fetch('bgm.json').then(r=>r.json()).then(n=>{BGM.notes=n;BGM.len=(n[n.length-4]+n[n.length-3])/100+2.5;go();}).catch(()=>{});}
+function bgmStop(){clearInterval(BGM.timer);BGM.timer=null;if(BGM.out){const o=BGM.out;o.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>o.disconnect(),400);BGM.out=null;}}
+function bgmVol(){if(BGM.out&&AC)BGM.out.gain.setTargetAtTime(bgmGain(),AC.currentTime,.05);}
+addEventListener('pointerdown',()=>bgmStart(),{once:true});addEventListener('keydown',()=>bgmStart(),{once:true});
 function tone(f,d,type,v,when,slide){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((v||.2)*vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);}
 function noise(d,v){if(muted)return;const a=ac();if(!a)return;const n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;s.buffer=b;g.gain.value=(v||.5)*vol;s.connect(f).connect(g).connect(a.destination);s.start();}
 const sfx={tick:n=>tone(520+Math.min(n,30)*14,.07,'triangle',.12),flag:()=>tone(330,.09,'square',.08,0,440),
@@ -907,7 +930,7 @@ const ITEMS=[
  {id:'ti_rum',c:'titolo',r:'c',n:'Rumeno'},{id:'ti_ser',c:'titolo',r:'c',n:'Serbo'},{id:'ti_cro',c:'titolo',r:'c',n:'Croato'},{id:'ti_slo',c:'titolo',r:'c',n:'Sloveno'},{id:'ti_mon',c:'titolo',r:'c',n:'Montenegrino'},
  {id:'ti_alb',c:'titolo',r:'c',n:'Albanese'},{id:'ti_mac',c:'titolo',r:'c',n:'Macedone'},{id:'ti_bul',c:'titolo',r:'c',n:'Bulgaro'},{id:'ti_gre',c:'titolo',r:'c',n:'Greco'},{id:'ti_kos',c:'titolo',r:'c',n:'Kosovaro'},
  {id:'ti_mol',c:'titolo',r:'r',n:'Moldavo'},{id:'ti_goff',c:'titolo',r:'r',n:'Goffred Eptins'},
- {id:'ti_104',c:'titolo',r:'e',n:'104'},{id:'ti_cookie',c:'titolo',r:'e',n:'Give me some damn cookies'},
+ {id:'ti_104',c:'titolo',r:'e',n:'104'},{id:'ti_cookie',c:'titolo',r:'e',n:'Give me some damn cookies'},{id:'ti_bestia',c:'titolo',r:'e',n:'Signor Bestia'},
  {id:'ti_bos',c:'titolo',r:'l',n:'Bosniaco'},{id:'ti_navi',c:'titolo',r:'l',n:'Navi Moldavia'},
  {id:'co_verde',c:'cornice',r:'c',n:'Verde prato',v:'#5bd16b'},{id:'co_blu',c:'cornice',r:'c',n:'Blu notte',v:'#3b6cff'},{id:'co_rosso',c:'cornice',r:'c',n:'Rosso',v:'#ff4d4d'},{id:'co_bianco',c:'cornice',r:'c',n:'Bianco',v:'#f4efe4'},
  {id:'co_oro',c:'cornice',r:'r',n:'Oro',v:'#ffd24a'},{id:'co_bih',c:'cornice',r:'r',n:'Bosnia',v:'bih'},{id:'co_neon',c:'cornice',r:'r',n:'Neon',v:'neon'},
@@ -983,6 +1006,8 @@ function openCrate(){if(spinning||prog.crates<1)return;ac();prog.crates--;const 
   setTimeout(()=>{strip.children[K].classList.add('won');
     if(win.r==='e'||win.r==='l'){party(140,[RAR[win.r].col,'#fff8ec','#ffd24a']);sfx.win();}else sfx.flag();
     setTimeout(()=>{spinning=false;lastWin={id:win.id,dup};paintBag();},1300);},dur*1000+100);}
+$('bgmBtn').setAttribute('aria-pressed',String(bgmOn));
+$('bgmBtn').onclick=()=>{bgmOn=!bgmOn;$('bgmBtn').setAttribute('aria-pressed',String(bgmOn));try{localStorage.setItem('cm-bgm',bgmOn?'1':'0');}catch(e){}if(bgmOn)bgmStart();else bgmStop();};
 $('bagBtn').onclick=()=>{$('bag').hidden=false;renderBag();};
 $('bagClose').onclick=()=>{if(!spinning){$('bag').hidden=true;lastWin=null;}};
 $('bag').onclick=e=>{if(e.target===$('bag'))$('bagClose').onclick();};
@@ -1162,9 +1187,9 @@ async function loadSound(f){if(!f)return;
     const test=new Audio();test.onloadedmetadata=()=>setMySnd(src,f.name);
     test.onerror=()=>toast(T('t_fmt'));test.src=src;};r.readAsDataURL(f);}
 $('sndClear').onclick=()=>{mySnd=null;idb.set('snd',null);renderPads();shareSnd();};
-function setMute(m){muted=m;$('sndMute').setAttribute('aria-pressed',m);$('sndMute').textContent=m?T('audioOff'):T('audioOn');try{localStorage.setItem('cm-mute',m?'1':'0');}catch(e){}}
+function setMute(m){muted=m;bgmVol();$('sndMute').setAttribute('aria-pressed',m);$('sndMute').textContent=m?T('audioOff'):T('audioOn');try{localStorage.setItem('cm-mute',m?'1':'0');}catch(e){}}
 $('sndMute').onclick=()=>setMute(!muted);
-$('sndVol').value=vol;$('sndVol').oninput=e=>{vol=+e.target.value;try{localStorage.setItem('cm-vol',String(vol));}catch(x){}};
+$('sndVol').value=vol;$('sndVol').oninput=e=>{vol=+e.target.value;bgmVol();try{localStorage.setItem('cm-vol',String(vol));}catch(x){}};
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key;if(k>=1&&k<=4){const L=padList();if(L[k-1]){e.preventDefault();triggerSound(L[k-1].id);}}});
 
 // ---------- sfondi: inventario, animazioni, GIF ----------
