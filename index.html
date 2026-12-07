@@ -120,7 +120,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .c svg{width:70%;height:70%;pointer-events:none}
 .c.pop{animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
-.n1{color:#1f6fd1}.n2{color:#2e8a2e}.n3{color:#d8342b}.n4{color:#6a2fb0}.n5{color:#b1561a}.n6{color:#11838a}.n7{color:#222}.n8{color:#777}
+.n1{color:light-dark(#1659b8,#8cc0ff)}.n2{color:light-dark(#237a23,#86e070)}.n3{color:light-dark(#c92a21,#ff8474)}.n4{color:light-dark(#5b22a0,#d0a6ff)}.n5{color:light-dark(#a04a12,#ffb070)}.n6{color:light-dark(#0b747a,#6ae6ec)}.n7{color:light-dark(#1a1a1a,#f4f4f4)}.n8{color:light-dark(#5e5e5e,#c4c4c4)}
 .htools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .tool{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:9px 14px;min-height:44px;background:var(--panel2);color:var(--cream);font-weight:600}
 .tool[aria-pressed=true]{background:var(--red)}
@@ -257,6 +257,44 @@ button,label,select,a{-webkit-tap-highlight-color:transparent}
 .scroll{overscroll-behavior-x:contain}
 .discord #lobUrl,.discord #lobCopy{display:none!important}
 @media(max-width:640px){.arena.p2,.arena.p3,.arena.p4{grid-template-columns:minmax(0,1fr)}.housing{padding:10px;border-radius:16px}.stat{font-size:18px;padding:6px 10px}.hint{display:none}.top{position:relative;padding:8px 12px;gap:8px}.brand img{width:34px;height:34px}.topr{width:100%;flex-wrap:nowrap;gap:8px}.name{flex:1;min-width:0;width:auto}.lang{padding:4px 6px;min-height:38px}input,select,textarea{font-size:16px!important}.htools .tool{flex:1;justify-content:center}}
+/* readability pass */
+:root{--outl:light-dark(#fff8ec,#1b120a)}
+.c.o,.ob div.o{text-shadow:1px 1px 0 var(--outl),-1px -1px 0 var(--outl),1px -1px 0 var(--outl),-1px 1px 0 var(--outl),0 0 4px var(--outl)}
+.c:not(.o){box-shadow:inset 0 -3px 0 rgba(0,0,0,.13),inset 0 2px 0 rgba(255,255,255,.2)}
+.board{box-shadow:0 0 0 4px var(--panel2),0 8px 18px rgba(0,0,0,.25)}
+.ob{box-shadow:0 0 0 3px var(--panel2)}
+.looked .c:not(.o){background:color-mix(in srgb,var(--g1) 86%,transparent)}
+.looked .c.alt:not(.o){background:color-mix(in srgb,var(--g2) 86%,transparent)}
+.looked .c.o{background:color-mix(in srgb,var(--e1) 74%,transparent);text-shadow:1px 1px 0 var(--outl),-1px -1px 0 var(--outl),1px -1px 0 var(--outl),-1px 1px 0 var(--outl),0 0 4px var(--outl)}
+.looked .c.o.alt{background:color-mix(in srgb,var(--e2) 74%,transparent)}
+.looked .ob div{background:color-mix(in srgb,var(--g1) 86%,transparent)}
+.looked .ob div.alt{background:color-mix(in srgb,var(--g2) 86%,transparent)}
+.looked .ob div.o{background:color-mix(in srgb,var(--e1) 74%,transparent)}
+.looked .ob div.o.alt{background:color-mix(in srgb,var(--e2) 74%,transparent)}
+.housing,.oppb{box-shadow:inset 0 -6px 0 var(--panel2),0 12px 26px rgba(0,0,0,.28)}
+.you,.oppb .hd{text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.oppb .hd{font-size:19px}
+.oppb .sx{font-size:15px;font-weight:600;color:var(--cream);text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.oppb .pb{height:12px;box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.looked .c:not(.o){background:color-mix(in srgb,var(--g1) 93%,transparent)}
+.looked .c.alt:not(.o){background:color-mix(in srgb,var(--g2) 93%,transparent)}
+.looked .c.o{background:color-mix(in srgb,var(--e1) 90%,transparent)}
+.looked .c.o.alt{background:color-mix(in srgb,var(--e2) 90%,transparent)}
+.looked .ob div{background:color-mix(in srgb,var(--g1) 93%,transparent)}
+.looked .ob div.alt{background:color-mix(in srgb,var(--g2) 93%,transparent)}
+.looked .ob div.o{background:color-mix(in srgb,var(--e1) 90%,transparent)}
+.looked .ob div.o.alt{background:color-mix(in srgb,var(--e2) 90%,transparent)}
+.c{font-size:calc(var(--s)*.62)}
+.looked .you,.looked .hd span,.looked .sx,.looked .hint{background:rgba(27,18,10,.72);color:var(--cream);border-radius:10px;padding:3px 10px;width:max-content;max-width:100%}
+.looked .hd span{flex:0 1 auto;margin-right:auto}
+.hint{font-size:14px}
+body.hasbg .card{background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(10px)}
+body.hasbg .housing,body.hasbg .oppb,body.hasbg .lobby{background:color-mix(in srgb,var(--panel) 93%,transparent);backdrop-filter:blur(6px)}
+body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 96%,transparent)}
+.bgl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.4))}
+.card h2,.card h3{letter-spacing:.01em}
+.st{font-size:16px}
+.toast{font-size:16px;font-weight:600}
 </style>
 </head>
 <body>
