@@ -469,6 +469,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
         <button class="sec" id="sndClear" hidden data-i="sndClear"></button>
       </div>
       <div class="sbc">
+        <button class="sec" id="sndStop" data-i="sndStop"></button>
         <button class="sec" id="sndMute" aria-pressed="false"></button>
         <label class="vol"><span data-i="volume"></span><input type="range" id="sndVol" min="0" max="1" step="0.05" value="0.8"></label>
       </div>
@@ -507,7 +508,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   t_sending:k=>`Invio ${k==='bg'?'lo sfondo':'il suono'} agli altri…`,t_incoming:(k,n)=>`Arriva ${k==='bg'?'lo sfondo':'il suono'} di ${n}…`,t_arrived:(k,n)=>`${k==='bg'?'Sfondo':'Suono'} di ${n} arrivato`,
   won:'Hai vinto!',winsName:n=>`Vince ${n}`,winsNameX:n=>`Vince ${n}!`,r_clear:s=>`· campo ripulito in ${s} s`,r_boom:p=>`· esploso al ${p}%`,r_gone:'· uscito',rematch:'Rivincita',watch:'Guarda i campi',
   opp_boom:'Esploso!',opp_win:'Campo ripulito!',opp_gone:'Uscito',opp_over:'Round finito',opp_play:'Sta giocando…',
-  sndUp:'Carica suono o MP4',sndClear:'Togli il mio suono',audioOn:'Audio attivo',audioOff:'Audio spento',volume:'Volume',sbEmpty:'Carica un suono, o un video MP4 da cui prendo solo l’audio: diventa un pulsante, e quando lo premi lo sentono tutti nella stanza. Tasti 1–4 per suonarli.',
+  sndUp:'Carica suono o MP4',sndClear:'Togli il mio suono',sndStop:'⏹ Ferma tutti i suoni',t_stopped:n=>`${n} ha fermato tutti i suoni`,audioOn:'Audio attivo',audioOff:'Audio spento',volume:'Volume',sbEmpty:'Carica un suono, o un video MP4 da cui prendo solo l’audio: diventa un pulsante, e quando lo premi lo sentono tutti nella stanza. Tasti 1–4 per suonarli.',
   mySound:'Il mio suono',aSound:'un suono',soundWord:'suono',t_clickAudio:'Clicca una volta sulla pagina per sentire i suoni',t_played:(n,w)=>`${n} ha suonato ${w}`,yourSound:'il tuo suono',
   t_extract:'Prendo l’audio dal video…',t_sndOk:'Suono caricato: premi il tuo pulsante per farlo sentire a tutti',t_silent:'Questo video non ha audio.',t_noVidAudio:'Non riesco a prendere l’audio da questo video.',t_notSound:'Quel file non è un suono né un video.',t_badSound:'Non riesco a leggere questo suono.',t_fmt:'Questo formato audio non si riesce a suonare. Prova un mp3.',
   bgm:'Musica di sottofondo',bgmOn:'Spegni musica',bgmOff:'Accendi musica',bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
@@ -532,7 +533,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   t_sending:k=>`Sending your ${k==='bg'?'background':'sound'} to the others…`,t_incoming:(k,n)=>`${n}’s ${k==='bg'?'background':'sound'} is on its way…`,t_arrived:(k,n)=>`${n}’s ${k==='bg'?'background':'sound'} arrived`,
   won:'You won!',winsName:n=>`${n} wins`,winsNameX:n=>`${n} wins!`,r_clear:s=>`· cleared in ${s} s`,r_boom:p=>`· blew up at ${p}%`,r_gone:'· left',rematch:'Rematch',watch:'Look at the boards',
   opp_boom:'Blew up!',opp_win:'Board cleared!',opp_gone:'Left',opp_over:'Round over',opp_play:'Playing…',
-  sndUp:'Upload sound or MP4',sndClear:'Remove my sound',audioOn:'Sound on',audioOff:'Sound off',volume:'Volume',sbEmpty:'Upload a sound, or an MP4 video (only its audio is used): it becomes a button, and when you press it everyone in the room hears it. Keys 1–4 play them.',
+  sndUp:'Upload sound or MP4',sndClear:'Remove my sound',sndStop:'⏹ Stop all sounds',t_stopped:n=>`${n} stopped all sounds`,audioOn:'Sound on',audioOff:'Sound off',volume:'Volume',sbEmpty:'Upload a sound, or an MP4 video (only its audio is used): it becomes a button, and when you press it everyone in the room hears it. Keys 1–4 play them.',
   mySound:'My sound',aSound:'a sound',soundWord:'sound',t_clickAudio:'Click the page once to hear sounds',t_played:(n,w)=>`${n} played ${w}`,yourSound:'your sound',
   t_extract:'Taking the audio from the video…',t_sndOk:'Sound loaded: press your button to play it for everyone',t_silent:'This video has no audio.',t_noVidAudio:'Couldn’t get the audio from this video.',t_notSound:'That file is not a sound or a video.',t_badSound:'Couldn’t read this sound.',t_fmt:'This audio format can’t be played. Try an mp3.',
   bgm:'Background music',bgmOn:'Turn music off',bgmOff:'Turn music on',bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
@@ -787,6 +788,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
       case 'look':{const p=this.player(from);p.an=ANIMS.includes(m.an)?m.an:'spenta';p.ref=typeof m.ref==='string'?m.ref.slice(0,40):null;refreshLooks();break;}
       case 'snd':{const p=this.player(from);p.snd=okSnd(m.src)?m.src:null;p.sndName=cleanName(m.label);if(!p.snd)this.have.delete(from+'/snd');renderPads();break;}
       case 'play':if(typeof m.who==='string')playSound(m.who,from);break;
+      case 'stopsnd':stopSounds();toast(T('t_stopped',this.nameOf(from)));break;
       case 'chat':{const t=cleanText(m.text);if(t)addChat(from,t);break;}
       case 'match':if(from===this.host)this.onMatch(m);break;
       case 'end':if(from===this.host)this.onEnd(m);break;
@@ -1154,9 +1156,11 @@ function renderPads(){const L=padList(),box=$('pads');$('sbEmpty').hidden=L.leng
     const kb=document.createElement('kbd');kb.textContent=k+1;const nm=document.createElement('span');nm.textContent=p.name;const sm=document.createElement('small');sm.textContent=p.label;
     b.append(kb,nm,sm);b.onclick=()=>triggerSound(p.id);return b;}));}
 function triggerSound(id){ac();if(net.on)net.send({t:'play',from:net.me,who:id});playSound(id,net.on?net.me:null,true);}
+const liveSnd=new Set();
+function stopSounds(){for(const a of liveSnd){try{a.pause();a.src='';}catch(e){}}liveSnd.clear();}
 function playSound(id,by,local){const now=Date.now(),key=by||'me';if(!local&&now-(lastPlay.get(key)||0)<500)return;lastPlay.set(key,now);
   const src=sndOf(id);const pad=$('pads').querySelector(`[data-id="${CSS.escape(id)}"]`);if(pad){pad.classList.remove('hit');void pad.offsetWidth;pad.classList.add('hit');}
-  if(!src||muted)return;const a=new Audio(src);a.volume=vol;a.play().catch(()=>{toast(T('t_clickAudio'));});setTimeout(()=>{try{a.pause();}catch(e){}},MAXSND*1000);
+  if(!src||muted)return;const a=new Audio(src);liveSnd.add(a);a.onended=()=>liveSnd.delete(a);a.volume=vol;a.play().catch(()=>{toast(T('t_clickAudio'));});setTimeout(()=>{try{a.pause();}catch(e){}},MAXSND*1000);
   if(by&&by!==net.me&&net.on)toast(T('t_played',net.nameOf(by),id===net.me?T('yourSound'):'“'+(net.players.get(id)?.sndName||T('aSound'))+'”'));}
 function shareSnd(){if(!net.on)return;net.send(mySnd?{t:'snd',from:net.me,src:mySnd.src,label:mySnd.label,ts:mySnd.t}:{t:'snd',from:net.me,src:null,label:''});}
 function setMySnd(src,name){mySnd={src,label:cleanName(String(name||'').replace(/\.[^.]+$/,''))||T('mySound'),t:Date.now()};
@@ -1184,6 +1188,7 @@ async function loadSound(f){if(!f)return;
 $('sndClear').onclick=()=>{mySnd=null;idb.set('snd',null);renderPads();shareSnd();};
 function setMute(m){muted=m;bgmVol();$('sndMute').setAttribute('aria-pressed',m);$('sndMute').textContent=m?T('audioOff'):T('audioOn');try{localStorage.setItem('cm-mute',m?'1':'0');}catch(e){}}
 $('sndMute').onclick=()=>setMute(!muted);
+$('sndStop').onclick=()=>{stopSounds();if(net.on)net.send({t:'stopsnd',from:net.me});};
 $('sndVol').value=vol;$('sndVol').oninput=e=>{vol=+e.target.value;bgmVol();try{localStorage.setItem('cm-vol',String(vol));}catch(x){}};
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;const k=+e.key;if(k>=1&&k<=4){const L=padList();if(L[k-1]){e.preventDefault();triggerSound(L[k-1].id);}}});
 
