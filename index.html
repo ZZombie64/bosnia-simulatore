@@ -398,6 +398,17 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .spec .reel{padding:8px 0}.spec .it{width:76px;font-size:11px}.spec .it .pv{font-size:26px;height:32px}
 .spec p{margin:0;font-weight:700;font-size:14px;text-align:center;min-height:18px}
 @media(max-width:640px){.lang{padding:4px 5px;gap:4px;font-size:12px}.lang svg{width:22px;height:15px}}
+.lbh{margin:0;padding-right:48px;font-size:24px}.lbhint{opacity:.7;margin-top:-6px}
+.lbl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lbr{display:grid;grid-template-columns:36px 36px minmax(0,1fr) auto auto auto;align-items:center;gap:10px;padding:6px 12px;border-radius:14px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.lbr.me{outline:3px solid var(--sun);outline-offset:-3px}
+.lbr .rk{font-weight:800;text-align:center;font-size:17px}
+.lbr .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background-size:cover;background-position:center}
+.lbr .nm{min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .nm small{display:block;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.lbr .v{font-weight:700;font-size:14px;white-space:nowrap;opacity:.6;text-align:right}.lbr .v.on{opacity:1;font-size:16px}
+.lbmsg,.lbsep{text-align:center;opacity:.7;padding:10px}
+@media(max-width:640px){.lbr{grid-template-columns:28px 32px minmax(0,1fr) auto auto auto;gap:6px;padding:6px 8px}.lbr .av{width:32px;height:32px}.lbr .v{font-size:12px}.lbr .v.on{font-size:14px}}
 </style>
 </head>
 <body>
@@ -407,6 +418,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 <canvas id="party"></canvas>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="over" id="over" hidden></div>
+<div class="bag" id="lbBox" hidden><div class="bagc lbc" role="dialog" aria-modal="true"><button class="bagx" id="lbClose" data-ia="close">✕</button><h2 class="lbh">🏆 <span data-i="lb"></span></h2><div class="btabs" id="lbTabs"><button class="chip" data-s="xp" data-i="lbXp"></button><button class="chip" data-s="w" data-i="lbW"></button><button class="chip" data-s="k" data-i="lbK"></button></div><small class="lbhint" data-i="lbHint"></small><ol class="lbl" id="lbList"></ol></div></div>
 <div class="bag" id="bag" hidden><div class="bagc" role="dialog" aria-modal="true"><button class="bagx" id="bagClose" data-ia="close">✕</button><div class="bagh"><div class="lvl"><b id="bLv"></b><div class="xpb"><i id="bXp"></i></div><small id="bXpT"></small></div><div class="crd" id="bCr"></div></div><div class="btabs"><button class="chip" data-tab="crates" data-i="tabCrates"></button><button class="chip" data-tab="inv" data-i="tabInv"></button></div><div id="bagBody"></div></div></div>
 
 <header class="top">
@@ -417,6 +429,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
   <div class="topr">
     <button class="pfp" id="pfpBtn" data-ia="pfpPick" data-it="pfpPick"></button><input type="file" id="pfpFile" accept="image/*" hidden><button class="pfpx" id="pfpReset" hidden data-ia="pfpReset" data-it="pfpReset">↺</button>
     <span class="bgmw"><button class="bagb bgmb" id="bgmBtn" aria-expanded="false" data-ia="bgm" data-it="bgm">🎵</button><div class="bgmpop" id="bgmPop" hidden><b data-i="bgm"></b><input type="range" id="bgmVolR" min="0" max="1" step="0.05" data-ia="volume"><button class="sec" id="bgmTog"></button></div></span>
+    <button class="bagb lbb" id="lbBtn" data-ia="lb" data-it="lb">🏆</button>
     <button class="bagb" id="bagBtn" data-ia="bagOpen" data-it="bagOpen"><b id="bagLv">Lv 1</b><span id="bagCr">🪙 0</span><i id="bagDot" hidden></i></button>
     <input id="mpName" class="inp name" maxlength="20" data-ip="namePh" data-ia="namePh" autocomplete="nickname">
     <div class="langs" role="group" data-ia="langLabel">
@@ -561,7 +574,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Livello ${l}! +${c} ${c===1?'cassa':'casse'}`,
   lookTitle:'Sfondo',whereLobby:'La vedrai sotto il tuo campo appena parte la partita',pfpPick:'Cambia la tua foto profilo',pfpReset:'Rimetti la foto di Discord / nessuna foto',t_pfpBad:'Non riesco a leggere questa immagine',dropHint:'Lascia qui: foto e GIF vanno nello sfondo, audio e video nella soundboard',t_dropWhat:'Trascina una foto, una GIF, un audio o un video',bgUp:'Carica immagine o GIF',whereField:'Usa come sfondo pagina',wherePage:'Metti sotto il campo',anim:'Animazione',an_spenta:'spenta',an_rimbalzo:'rimbalzo',an_bolle:'bolle',an_respiro:'respiro',an_pioggia:'pioggia',an_vortice:'vortice',an_onda:'onda',an_fuochi:'fuochi d’artificio',an_scontro:'scontri',an_orbita:'orbite',none:'Nessuno',yourBg:'Il tuo sfondo',bgOf:n=>`Sfondo di ${n}`,removeInv:'Togli dal tuo inventario',
   invEmpty:'Carica un’immagine o una GIF: la vedono anche gli altri, e puoi usare quelle che caricano loro.',t_notImg:'Quel file non è un’immagine o una GIF.',t_badGif:'Non riesco a leggere questa GIF.',t_badImg:'Non riesco ad aprire questa immagine.',
-  chatTitle:'Chat',chatPh:'Scrivi un messaggio…',send:'Invia',chatOff:'Entra in una stanza per chattare con gli altri.',chatEmpty:'Nessun messaggio. Scrivi qualcosa: vola anche sullo schermo!',player:'Giocatore'},
+  chatTitle:'Chat',chatPh:'Scrivi un messaggio…',send:'Invia',chatOff:'Entra in una stanza per chattare con gli altri.',chatEmpty:'Nessun messaggio. Scrivi qualcosa: vola anche sullo schermo!',player:'Giocatore',lb:'Classifica globale',lbXp:'Livello',lbW:'Vittorie',lbK:'Kill',lbLoad:'Carico la classifica…',lbOff:'Non riesco a raggiungere il server della classifica.',lbEmpty:'Ancora nessuno: gioca una partita per entrare!',lbHint:'Ci entri appena giochi una partita online. Si aggiorna da sola.'},
 md:{title:'Simulatorul Bosnia',namePh:'Numele tău',langLabel:'Limba',online:'Provoacă-ți prietenii',onlineHint:'Creează o cameră și trimite linkul: până la 4 jucători, fiecare cu terenul lui.',create:'Creează o cameră',orCode:'sau intră cu un cod',codePh:'COD',codeAria:'Codul camerei',join:'Intră',
   solo:'Antrenează-te singur',soloHint:'Alege nivelul: terenul de mai jos pornește imediat.',lv_facile:'Ușor',lv_medio:'Mediu',lv_esperto:'Expert',newGame:'Joc nou',minesLeft:'Mine rămase',time:'Timp',board:'Teren',cell:(x,y)=>`Căsuța ${x},${y}`,
   flagMode:'Steguleț',griefHelp:'Când deschizi multe căsuțe deodată, lovitura ta apasă o căsuță la întâmplare pe terenul altcuiva: dacă nimerește o mină, e un kill pentru tine.',t_griefed:n=>`💥 ${n} te-a aruncat în aer!`,t_kill:(a,b)=>`💀 ${a} l-a aruncat în aer pe ${b}`,t_myKill:n=>`💀 Kill! L-ai aruncat în aer pe ${n}`,r_kills:n=>` · 💀 ${n} kill`,griefOn:'Griefing activ',pongOpen:'🏓 Joacă Pong',pongClose:'✕ Închide Pong',pongHelp:'Trage sau folosește săgețile ca să miști paleta',pongBest:n=>`record ${n}`,pongMiss:'Ratat! Reluăm',t_jpong:'🏓 99 de puncte! Ai deblocat titlul John Pong',t_pongOn:n=>`${n} joacă Pong`,hint:'Clic dreapta sau ține apăsat pentru steguleț · clic pe un număr ca să deschizi vecinii',room:'Camera',copy:'Copiază linkul',copied:'Copiat!',selected:'Selectat: copiază-l',inviteAria:'Link de invitație',level:'Nivel',leave:'Ieși din cameră',exit:'Ieși',toLobby:'Înapoi în lobby',
@@ -586,7 +599,7 @@ md:{title:'Simulatorul Bosnia',namePh:'Numele tău',langLabel:'Limba',online:'Pr
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Nivelul ${l}! +${c} ${c===1?'cufăr':'cufere'}`,
   lookTitle:'Fundal',whereLobby:'O vei vedea sub terenul tău când începe jocul',pfpPick:'Schimbă poza de profil',pfpReset:'Pune poza de pe Discord / fără poză',t_pfpBad:'Nu reușesc să citesc imaginea asta',dropHint:'Lasă aici: pozele și GIF-urile merg pe fundal, sunetele și video-urile în soundboard',t_dropWhat:'Trage o poză, un GIF, un sunet sau un video',bgUp:'Încarcă imagine sau GIF',whereField:'Folosește ca fundal de pagină',wherePage:'Pune sub teren',anim:'Animație',an_spenta:'oprită',an_rimbalzo:'sărituri',an_bolle:'bule',an_respiro:'respirație',an_pioggia:'ploaie',an_vortice:'vârtej',an_onda:'val',an_fuochi:'artificii',an_scontro:'ciocniri',an_orbita:'orbite',yourBg:'Fundalul tău',bgOf:n=>`Fundalul lui ${n}`,removeInv:'Scoate din inventar',
   invEmpty:'Încarcă o imagine sau un GIF: îl văd și ceilalți, iar tu le poți folosi pe ale lor.',t_notImg:'Fișierul nu e o imagine sau un GIF.',t_badGif:'Nu reușesc să citesc GIF-ul ăsta.',t_badImg:'Nu reușesc să deschid imaginea asta.',
-  chatTitle:'Chat',chatPh:'Scrie un mesaj…',send:'Trimite',chatOff:'Intră într-o cameră ca să vorbești cu ceilalți.',chatEmpty:'Niciun mesaj. Scrie ceva: zboară și pe ecran!',player:'Jucător'},
+  chatTitle:'Chat',chatPh:'Scrie un mesaj…',send:'Trimite',chatOff:'Intră într-o cameră ca să vorbești cu ceilalți.',chatEmpty:'Niciun mesaj. Scrie ceva: zboară și pe ecran!',player:'Jucător',lb:'Clasament global',lbXp:'Nivel',lbW:'Victorii',lbK:'Kill',lbLoad:'Încarc clasamentul…',lbOff:'Nu reușesc să ajung la serverul clasamentului.',lbEmpty:'Încă nimeni: joacă un meci ca să intri!',lbHint:'Intri imediat ce joci un meci online. Se actualizează singur.'},
 bs:{title:'Bosna Simulator',namePh:'Tvoje ime',langLabel:'Jezik',online:'Izazovi prijatelje',onlineHint:'Napravi sobu i pošalji link: do 4 igrača, svaki sa svojim poljem.',create:'Napravi sobu',orCode:'ili uđi sa kodom',codePh:'KOD',codeAria:'Kod sobe',join:'Uđi',
   solo:'Vježbaj sam',soloHint:'Izaberi nivo: polje ispod odmah kreće.',lv_facile:'Lako',lv_medio:'Srednje',lv_esperto:'Ekspert',newGame:'Nova igra',minesLeft:'Preostale mine',time:'Vrijeme',board:'Polje',cell:(x,y)=>`Polje ${x},${y}`,
   flagMode:'Zastavica',griefHelp:'Kad otvoriš puno polja odjednom, tvoj hitac klikne nasumično polje kod nekog drugog: ako pogodi minu, to je kill za tebe.',t_griefed:n=>`💥 ${n} te je raznio!`,t_kill:(a,b)=>`💀 ${a} je raznio ${b}`,t_myKill:n=>`💀 Kill! Raznio si ${n}`,r_kills:n=>` · 💀 ${n} kill`,griefOn:'Griefing uključen',pongOpen:'🏓 Igraj Pong',pongClose:'✕ Zatvori Pong',pongHelp:'Povuci ili koristi strelice da pomjeriš reket',pongBest:n=>`rekord ${n}`,pongMiss:'Promašaj! Ispočetka',t_jpong:'🏓 99 bodova! Otključao si titulu John Pong',t_pongOn:n=>`${n} igra Pong`,hint:'Desni klik ili drži za zastavicu · klik na broj otvara susjedna polja',room:'Soba',copy:'Kopiraj link',copied:'Kopirano!',selected:'Označeno: kopiraj',inviteAria:'Link za poziv',level:'Nivo',leave:'Izađi iz sobe',exit:'Izađi',toLobby:'Nazad u lobi',
@@ -611,7 +624,7 @@ bs:{title:'Bosna Simulator',namePh:'Tvoje ime',langLabel:'Jezik',online:'Izazovi
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Nivo ${l}! +${c} ${c===1?'kutija':'kutije'}`,
   lookTitle:'Pozadina',whereLobby:'Vidjećeš je ispod svog polja čim igra počne',pfpPick:'Promijeni profilnu sliku',pfpReset:'Vrati sliku sa Discorda / bez slike',t_pfpBad:'Ne mogu pročitati ovu sliku',dropHint:'Pusti ovdje: slike i GIF-ovi idu u pozadinu, zvukovi i videi u soundboard',t_dropWhat:'Prevuci sliku, GIF, zvuk ili video',bgUp:'Učitaj sliku ili GIF',whereField:'Koristi kao pozadinu stranice',wherePage:'Stavi ispod polja',anim:'Animacija',an_spenta:'isključena',an_rimbalzo:'odskakanje',an_bolle:'mjehurići',an_respiro:'disanje',an_pioggia:'kiša',an_vortice:'vrtlog',an_onda:'talas',an_fuochi:'vatromet',an_scontro:'sudari',an_orbita:'orbite',yourBg:'Tvoja pozadina',bgOf:n=>`Pozadina od ${n}`,removeInv:'Ukloni iz inventara',
   invEmpty:'Učitaj sliku ili GIF: vide je i ostali, a ti možeš koristiti njihove.',t_notImg:'Taj fajl nije slika ni GIF.',t_badGif:'Ne mogu pročitati ovaj GIF.',t_badImg:'Ne mogu otvoriti ovu sliku.',
-  chatTitle:'Chat',chatPh:'Napiši poruku…',send:'Pošalji',chatOff:'Uđi u sobu da pričaš sa ostalima.',chatEmpty:'Nema poruka. Napiši nešto: leti i preko ekrana!',player:'Igrač'},
+  chatTitle:'Chat',chatPh:'Napiši poruku…',send:'Pošalji',chatOff:'Uđi u sobu da pričaš sa ostalima.',chatEmpty:'Nema poruka. Napiši nešto: leti i preko ekrana!',player:'Igrač',lb:'Globalna rang lista',lbXp:'Nivo',lbW:'Pobjede',lbK:'Kill',lbLoad:'Učitavam rang listu…',lbOff:'Ne mogu doći do servera rang liste.',lbEmpty:'Još niko: odigraj meč da uđeš!',lbHint:'Ulaziš čim odigraš online meč. Ažurira se sama.'},
 en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Challenge friends',onlineHint:'Create a room and share the link: up to 4 players, each on their own board.',create:'Create a room',orCode:'or join with a code',codePh:'CODE',codeAria:'Room code',join:'Join',
   solo:'Practice solo',soloHint:'Pick a level: the board below restarts right away.',lv_facile:'Easy',lv_medio:'Medium',lv_esperto:'Expert',newGame:'New game',minesLeft:'Mines left',time:'Time',board:'Board',cell:(x,y)=>`Cell ${x},${y}`,
   flagMode:'Flag',griefHelp:'When you open many cells at once, your shot clicks a random cell on someone else\'s board: if it hits a mine, that\'s a kill for you.',t_griefed:n=>`💥 ${n} blew you up!`,t_kill:(a,b)=>`💀 ${a} blew up ${b}`,t_myKill:n=>`💀 Kill! You blew up ${n}`,r_kills:n=>` · 💀 ${n} kill${n>1?'s':''}`,griefOn:'Griefing on',pongOpen:'🏓 Play Pong',pongClose:'✕ Close Pong',pongHelp:'Drag or use the arrow keys to move the paddle',pongBest:n=>`best ${n}`,pongMiss:'Missed! Starting over',t_jpong:'🏓 99 points! You unlocked the title John Pong',t_pongOn:n=>`${n} is playing Pong`,hint:'Right-click or long-press to flag · click a number to open its neighbours',room:'Room',copy:'Copy link',copied:'Copied!',selected:'Selected: copy it',inviteAria:'Invite link',level:'Level',leave:'Leave room',exit:'Leave',toLobby:'Back to lobby',
@@ -636,7 +649,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Level ${l}! +${c} crate${c===1?'':'s'}`,
   lookTitle:'Background',whereLobby:'You will see it under your board when the match starts',pfpPick:'Change your profile picture',pfpReset:'Back to your Discord picture / no picture',t_pfpBad:'Could not read that image',dropHint:'Drop here: photos and GIFs go to the background, audio and video to the soundboard',t_dropWhat:'Drop a photo, GIF, audio or video',bgUp:'Upload image or GIF',whereField:'Use as page background',wherePage:'Put under the board',anim:'Animation',an_spenta:'off',an_rimbalzo:'bounce',an_bolle:'bubbles',an_respiro:'breathe',an_pioggia:'rain',an_vortice:'whirl',an_onda:'wave',an_fuochi:'fireworks',an_scontro:'crash',an_orbita:'orbits',none:'None',yourBg:'Your background',bgOf:n=>`${n}’s background`,removeInv:'Remove from your inventory',
   invEmpty:'Upload an image or a GIF: the others see it too, and you can use the ones they upload.',t_notImg:'That file is not an image or a GIF.',t_badGif:'Couldn’t read this GIF.',t_badImg:'Couldn’t open this image.',
-  chatTitle:'Chat',chatPh:'Type a message…',send:'Send',chatOff:'Join a room to chat with the others.',chatEmpty:'No messages yet. Say something: it flies across the screen too!',player:'Player'}};
+  chatTitle:'Chat',chatPh:'Type a message…',send:'Send',chatOff:'Join a room to chat with the others.',chatEmpty:'No messages yet. Say something: it flies across the screen too!',player:'Player',lb:'Global leaderboard',lbXp:'Level',lbW:'Wins',lbK:'Kills',lbLoad:'Loading the leaderboard…',lbOff:'Can’t reach the leaderboard server.',lbEmpty:'Nobody yet: play a match to get in!',lbHint:'You get in as soon as you play an online match. It updates by itself.'}};
 let lang='it';try{const l=localStorage.getItem('cm-lang');if(['it','en','md','bs'].includes(l))lang=l;else{const n=navigator.language||'it';lang=/^it/i.test(n)?'it':/^(ro|mo)/i.test(n)?'md':/^(bs|hr|sr)/i.test(n)?'bs':'en';}}catch(e){}
 function T(k,...a){let v=I18N[lang][k];if(v===undefined)v=I18N.it[k];return typeof v==='function'?v(...a):(v===undefined?k:v);}
 
@@ -798,7 +811,7 @@ function pfpOf(id){if(id===net.me)return sendPfp();const p=net.players.get(id);i
 function paintAv(el,id,name,color){const u=pfpOf(id);el.style.background=color;el.classList.toggle('img',!!u);paintFrame(el,frameOf(id));
   if(u){el.style.backgroundImage=`url("${u.startsWith('data:')?urlOf(u):u}")`;el.textContent='';}else el.textContent=(name||'?').slice(0,1).toUpperCase();}
 function helloMsg(){return{t:'hello',from:net.me,name:sendName(),pfp:sendPfp()};}
-function identityChanged(){if(net.on){if(net.isHost){net.order[0].name=sendName();net.order[0].pfp=sendPfp();net.publishState();}else net.pub(helloMsg());}
+function identityChanged(){lbPush();if(net.on){if(net.isHost){net.order[0].name=sendName();net.order[0].pfp=sendPfp();net.publishState();}else net.pub(helloMsg());}
   applyView();renderPads();renderLobby();renderOpps();renderChat();paintMe();}
 function paintMe(){const b=$('pfpBtn');const u=sendPfp();b.classList.toggle('img',!!u);b.style.backgroundImage=u?`url("${u.startsWith('data:')?urlOf(u):u}")`:'';b.textContent=u?'':(sendName()||'?').slice(0,1).toUpperCase();
   $('pfpReset').hidden=!myPfp;$('mpName').placeholder=dcName||T('namePh');}
@@ -967,7 +980,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     const rank=msg.rank.filter(id=>match.players.includes(id));if(!rank.length)return;
     match.over=true;match.rank=rank;this.wins=sanitizeWins(msg.wins);
     if(!match.spect&&match.players.includes(this.me)&&!match.paid){match.paid=true;const pr=match.prog.get(this.me)||{o:0,tot:1},pct=Math.min(1,pr.o/(pr.tot||1)),won=rank[0]===this.me,k={facile:1,medio:1.6,esperto:2.4}[match.lv]||1;
-      const kills=killsOf(this.me);match.reward=grant(Math.round((25+pct*50+(won?75:0)+kills*40)*k),Math.round((10+pct*10+(won?30:0)+kills*15)*k));}
+      const kills=killsOf(this.me);match.reward=grant(Math.round((25+pct*50+(won?75:0)+kills*40)*k),Math.round((10+pct*10+(won?30:0)+kills*15)*k));const st=lbStat();st.g++;if(won)st.w++;st.k+=kills;saveProg();lbPush();}
     if(!S.over){S.over=3;S.end=Date.now();}render();renderOpps();
     const w=rank[0],id=match.id;xConquer(w);
     setTimeout(()=>{if(!match||match.id!==id||!match.over)return;party(170,[this.colorOf(w),'#ffd24a','#fff8ec']);
@@ -1090,12 +1103,61 @@ function rollItem(){let x=Math.random()*100,rr='c';for(const [k,r] of Object.ent
 // what other players see
 function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||'',fl:prog.eq.bandierina||'',mi:prog.eq.mina||'',th:prog.eq.tema||''};}
 function shareGear(){if(net.on)net.send({t:'gear',from:net.me,...myGear()});}
+// --- classifica globale (messaggi "retained" sul broker) ---
+const LB_NS='bosnia-lb-v1';
+let lbId='';try{lbId=localStorage.getItem('cm-lbid')||'';}catch(e){}
+if(!/^[a-z0-9]{12}$/.test(lbId)){lbId=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');try{localStorage.setItem('cm-lbid',lbId);}catch(e){}}
+function lbStat(){const o=prog.st&&typeof prog.st==='object'?prog.st:{};const s={};for(const k of['g','w','k'])s[k]=Math.max(0,Math.floor(+o[k]||0));prog.st=s;return s;}
+lbStat();
+function lifeXp(){let t=prog.xp;for(let l=1;l<prog.lvl;l++)t+=needXp(l);return t;}
+var LBT=0;
+const lb={c:[],rows:new Map(),sort:'xp',open:false,ready:false,fail:false,raf:0};
+function lbEntry(){const st=lbStat(),pf=sendPfp();return{n:sendName(),lv:prog.lvl,xp:lifeXp(),w:st.w,k:st.k,g:st.g,ti:prog.eq.titolo||'',pf:pf.startsWith('https:')?pf:'',t:Date.now()};}
+const lbEligible=()=>lbStat().g>0||prog.lvl>1||prog.xp>0;
+function lbSend(c){if(c&&c.connected&&lbEligible())c.publish(LB_NS+'/p/'+lbId,JSON.stringify(lbEntry()),{qos:1,retain:true});}
+function lbConn(){if(lb.c.length||typeof mqtt==='undefined')return;
+  setTimeout(()=>{if(!lb.ready){lb.fail=true;if(lb.open)renderLb();}},9000);
+  BROKERS.forEach((u,b)=>{let c;try{c=mqtt.connect(u,{clientId:'cml_'+lbId+'_'+rid(4),clean:true,connectTimeout:8000,reconnectPeriod:5000,keepalive:60});}catch(e){return;}
+    lb.c[b]=c;c.on('connect',()=>{c.subscribe(LB_NS+'/p/+',{qos:0});lb.ready=true;lbSend(c);lbDraw();});
+    c.on('message',(tp,pl)=>lbMsg(tp,pl));c.on('error',()=>{});});}
+function lbPush(){clearTimeout(LBT);LBT=setTimeout(()=>{if(!lbEligible())return;lbConn();lb.c.forEach(lbSend);lbMine();lbDraw();},1500);}
+function lbMine(){if(lbEligible())lb.rows.set(lbId,{id:lbId,...lbEntry()});}
+const lbInt=(v,max)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0;
+function lbMsg(tp,pl){const id=String(tp).split('/').pop();if(!/^[a-z0-9]{12}$/.test(id)||id===lbId)return;
+  if(!pl||!pl.length){lb.rows.delete(id);lbDraw();return;}if(pl.length>2000)return;
+  let d;try{d=JSON.parse(new TextDecoder().decode(pl));}catch(e){return;}if(!d||typeof d!=='object')return;
+  const r={id,n:cleanName(d.n)||'?',lv:Math.max(1,lbInt(d.lv,9999)),xp:lbInt(d.xp,1e8),w:lbInt(d.w,1e6),k:lbInt(d.k,1e6),g:lbInt(d.g,1e6),
+    ti:ITEM[d.ti]&&ITEM[d.ti].c==='titolo'?d.ti:'',pf:okPfp(d.pf)&&String(d.pf).startsWith('https:')?d.pf:'',t:lbInt(d.t,1e14)};
+  const old=lb.rows.get(id);if(old&&old.t>r.t)return;lb.rows.set(id,r);lbDraw();}
+function lbDraw(){if(!lb.open||lb.raf)return;lb.raf=requestAnimationFrame(()=>{lb.raf=0;renderLb();});}
+function lbHue(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))%360;return`hsl(${h} 55% 45%)`;}
+function renderLb(){const ol=$('lbList');lbMine();
+  document.querySelectorAll('#lbTabs [data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===lb.sort));
+  const all=[...lb.rows.values()].sort((a,b)=>(b[lb.sort]-a[lb.sort])||(b.xp-a.xp)||(a.t-b.t));
+  if(!all.length){const li=document.createElement('li');li.className='lbmsg';li.textContent=T(lb.fail?'lbOff':lb.ready?'lbEmpty':'lbLoad');ol.replaceChildren(li);return;}
+  const row=(r,i)=>{const li=document.createElement('li');li.className='lbr'+(r.id===lbId?' me':'');
+    const rk=document.createElement('span');rk.className='rk';rk.textContent=['🥇','🥈','🥉'][i]||String(i+1);
+    const av=document.createElement('span');av.className='av';av.style.background=lbHue(r.id);
+    if(r.pf){av.style.backgroundImage=`url("${r.pf}")`;}else av.textContent=r.n.slice(0,1).toUpperCase();
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=r.n;
+    if(r.ti){const sm=document.createElement('small');sm.textContent=ITEM[r.ti].n;sm.style.color=RAR[ITEM[r.ti].r].col;nm.append(sm);}
+    const v=(k,txt)=>{const e=document.createElement('span');e.className='v'+(lb.sort===k?' on':'');e.textContent=txt;return e;};
+    li.append(rk,av,nm,v('xp','Lv '+r.lv),v('w','🏆 '+r.w),v('k','💀 '+r.k));return li;};
+  const out=all.slice(0,100).map(row);const mi=all.findIndex(r=>r.id===lbId);
+  if(mi>=100){const sep=document.createElement('li');sep.className='lbsep';sep.textContent='…';out.push(sep,row(all[mi],mi));}
+  ol.replaceChildren(...out);}
+$('lbBtn').onclick=()=>{$('lbBox').hidden=false;lb.open=true;lbConn();renderLb();};
+$('lbClose').onclick=()=>{$('lbBox').hidden=true;lb.open=false;};
+$('lbBox').onclick=e=>{if(e.target===$('lbBox'))$('lbClose').onclick();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lbBox').hidden)$('lbClose').onclick();});
+document.querySelectorAll('#lbTabs [data-s]').forEach(b=>b.onclick=()=>{lb.sort=b.dataset.s;renderLb();});
+lbPush();
 function gearOf(id){if(id===net.me||id==='me')return myGear();const p=net.players.get(id);return p&&p.gear||null;}
 function gearTxt(id){const g=gearOf(id);if(!g)return '';return ` · Lv ${g.lv}`+(ITEM[g.ti]?' · '+ITEM[g.ti].n:'');}
 function frameOf(id){const g=gearOf(id);return g&&ITEM[g.co]?ITEM[g.co].v:'';}
 function paintFrame(el,v){[...el.classList].filter(c=>c==='fr'||c.startsWith('fr-')).forEach(c=>el.classList.remove(c));el.style.removeProperty('--frc');if(!v)return;
   if(v[0]==='#'){el.classList.add('fr');el.style.setProperty('--frc',v);}else el.classList.add('fr-'+v);}
-function gearChanged(){paintTheme($('housing'),prog.eq.tema);renderLobby();renderOpps();applyView();renderChat();}
+function gearChanged(){lbPush();paintTheme($('housing'),prog.eq.tema);renderLobby();renderOpps();applyView();renderChat();}
 // my own board
 function flagH(){const it=ITEM[prog.eq.bandierina];return it?`<span class="emo">${it.v}</span>`:FLAG;}
 function mineH(){const it=ITEM[prog.eq.mina];return it?`<span class="emo">${it.v}</span>`:MINE;}
