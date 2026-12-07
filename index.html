@@ -141,6 +141,7 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .ob.img div.o{background:color-mix(in srgb,var(--e1) 22%,transparent);text-shadow:0 0 3px #fff,0 0 2px #fff}
 .ob div.f::after{content:"";width:55%;height:55%;background:var(--red);clip-path:polygon(10% 0,100% 40%,10% 75%)}
 .ob div.m::after{content:"";width:55%;height:55%;border-radius:50%;background:#1c1c1c}
+.ob div.sk::after{display:none}.ob .emo{font-size:calc(var(--s)*.7)}
 .ob div.boom{background:var(--red)!important}
 .oppb.boom{background:#7a2a1e;animation:shake .5s}
 .oppb.win{box-shadow:0 0 0 4px var(--sun),inset 0 -6px 0 var(--panel2);animation:bounce .6s}
@@ -514,7 +515,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   bgm:'Musica di sottofondo',bgmOn:'Spegni musica',bgmOff:'Accendi musica',bagOpen:'Livello, casse e inventario',lvl:n=>`Livello ${n}`,tabCrates:'Casse',tabInv:'Inventario',close:'Chiudi',
   crHave:n=>n===1?'Hai 1 cassa':`Hai ${n} casse`,crOpen:'Apri una cassa',crBuy:n=>`Compra cassa · ${n} 🪙`,crHint:'Giocando guadagni XP e crediti 🪙. Ogni livello ti regala una cassa.',
   crNoMoney:'Non hai abbastanza crediti',crGot:'Hai trovato',crDup:n=>`Ce l’avevi già: +${n} 🪙`,crAgain:'Apri un’altra',equip:'Usalo',inUse:'In uso',none:'Nessuno',
-  invHint:'Titolo e cornice li vedono tutti. Bandierina e mina le vedi sul tuo campo.',
+  invHint:'Tutto quello che usi lo vedono anche gli altri: titolo, cornice, e bandierine e mine sul tuo campo.',
   cat_titolo:'Titoli',cat_cornice:'Cornici',cat_bandierina:'Bandierine',cat_mina:'Mine',r_c:'Comune',r_r:'Raro',r_e:'Epico',r_l:'Leggendario',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Livello ${l}! +${c} ${c===1?'cassa':'casse'}`,
   lookTitle:'Sfondo',pfpPick:'Cambia la tua foto profilo',pfpReset:'Rimetti la foto di Discord / nessuna foto',t_pfpBad:'Non riesco a leggere questa immagine',dropHint:'Lascia qui: foto e GIF vanno nello sfondo, audio e video nella soundboard',t_dropWhat:'Trascina una foto, una GIF, un audio o un video',bgUp:'Carica immagine o GIF',whereField:'Usa come sfondo pagina',wherePage:'Metti sotto il campo',anim:'Animazione',an_spenta:'spenta',an_rimbalzo:'rimbalzo',an_bolle:'bolle',an_respiro:'respiro',an_pioggia:'pioggia',an_vortice:'vortice',an_onda:'onda',an_fuochi:'fuochi d’artificio',an_scontro:'scontri',an_orbita:'orbite',none:'Nessuno',yourBg:'Il tuo sfondo',bgOf:n=>`Sfondo di ${n}`,removeInv:'Togli dal tuo inventario',
@@ -539,7 +540,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   bgm:'Background music',bgmOn:'Turn music off',bgmOff:'Turn music on',bagOpen:'Level, crates and inventory',lvl:n=>`Level ${n}`,tabCrates:'Crates',tabInv:'Inventory',close:'Close',
   crHave:n=>n===1?'You have 1 crate':`You have ${n} crates`,crOpen:'Open a crate',crBuy:n=>`Buy crate · ${n} 🪙`,crHint:'Playing earns XP and credits 🪙. Every level gives you a crate.',
   crNoMoney:'Not enough credits',crGot:'You got',crDup:n=>`Already owned: +${n} 🪙`,crAgain:'Open another',equip:'Use it',inUse:'In use',none:'None',
-  invHint:'Everyone sees your title and frame. Flag and mine show on your own board.',
+  invHint:'Everyone sees what you equip: title, frame, and the flags and mines on your board.',
   cat_titolo:'Titles',cat_cornice:'Frames',cat_bandierina:'Flags',cat_mina:'Mines',r_c:'Common',r_r:'Rare',r_e:'Epic',r_l:'Legendary',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Level ${l}! +${c} crate${c===1?'':'s'}`,
   lookTitle:'Background',pfpPick:'Change your profile picture',pfpReset:'Back to your Discord picture / no picture',t_pfpBad:'Could not read that image',dropHint:'Drop here: photos and GIFs go to the background, audio and video to the soundboard',t_dropWhat:'Drop a photo, GIF, audio or video',bgUp:'Upload image or GIF',whereField:'Use as page background',wherePage:'Put under the board',anim:'Animation',an_spenta:'off',an_rimbalzo:'bounce',an_bolle:'bubbles',an_respiro:'breathe',an_pioggia:'rain',an_vortice:'whirl',an_onda:'wave',an_fuochi:'fireworks',an_scontro:'crash',an_orbita:'orbits',none:'None',yourBg:'Your background',bgOf:n=>`${n}’s background`,removeInv:'Remove from your inventory',
@@ -748,7 +749,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     let done=false;const fin=(ok,e)=>{if(done)return;done=true;clearTimeout(tm);if(ok)res(c);else{try{c.end(true);}catch(x){}rej(e);}};
     const tm=setTimeout(()=>fin(false,new Error('timeout')),9000);
     c.on('connect',()=>{c.subscribe([this.t('ev'),this.t('state')],{qos:1});if(!done){this.client=c;this.on=true;fin(true);}
-      else if(this.client===c){if(this.isHost)this.publishState();else this.pub(helloMsg());setStatus('st_back');}});
+      else if(this.client===c){if(this.isHost)this.publishState();else this.pub(helloMsg());this.sendProg();shareGear();setStatus('st_back');}});
     c.on('message',(tp,pl)=>{if(this.client===c)this.onMessage(tp,pl);});
     c.on('offline',()=>{if(this.client===c)setStatus('st_lost');});
     c.on('error',e=>{if(!done)fin(false,e);});});},
@@ -784,7 +785,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
       case 'chunk':this.onChunk(m);break;
       case 'need':this.onNeed(m);break;
       case 'bg':{const p=this.player(from);p.bg=okImg(m.src)&&Number.isFinite(m.ts)?{src:m.src,t:m.ts}:null;if(!p.bg)this.have.delete(from+'/bg');bgChanged();break;}
-      case 'gear':{const p=this.player(from),lv=Math.floor(+m.lv);p.gear={lv:lv>=1&&lv<=9999?lv:1,ti:ITEM[m.ti]&&ITEM[m.ti].c==='titolo'?m.ti:'',co:ITEM[m.co]&&ITEM[m.co].c==='cornice'?m.co:''};gearChanged();break;}
+      case 'gear':{const p=this.player(from),lv=Math.floor(+m.lv);p.gear={lv:lv>=1&&lv<=9999?lv:1,ti:ITEM[m.ti]&&ITEM[m.ti].c==='titolo'?m.ti:'',co:ITEM[m.co]&&ITEM[m.co].c==='cornice'?m.co:'',fl:ITEM[m.fl]&&ITEM[m.fl].c==='bandierina'?m.fl:'',mi:ITEM[m.mi]&&ITEM[m.mi].c==='mina'?m.mi:''};gearChanged();break;}
       case 'look':{const p=this.player(from);p.an=ANIMS.includes(m.an)?m.an:'spenta';p.ref=typeof m.ref==='string'?m.ref.slice(0,40):null;refreshLooks();break;}
       case 'snd':{const p=this.player(from);p.snd=okSnd(m.src)?m.src:null;p.sndName=cleanName(m.label);if(!p.snd)this.have.delete(from+'/snd');renderPads();break;}
       case 'play':if(typeof m.who==='string')playSound(m.who,from);break;
@@ -856,7 +857,7 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     if(!P.some(p=>p.st==='win')&&!P.every(p=>p.st!=='play'))return;
     const rank=P.sort((a,b)=>(b.st==='win')-(a.st==='win')||b.o-a.o||a.ms-b.ms).map(p=>p.id);
     this.wins[rank[0]]=(this.wins[rank[0]]||0)+1;
-    const msg={t:'end',from:this.me,id:match.id,rank,wins:this.wins};this.pub(msg);this.onEnd(msg);this.publishState();},
+    const msg={t:'end',from:this.me,id:match.id,rank,wins:this.wins};match.endMsg=msg;this.pub(msg);this.onEnd(msg);this.publishState();},
   onEnd(msg){if(!match||msg.id!==match.id||match.over||!Array.isArray(msg.rank))return;
     const rank=msg.rank.filter(id=>match.players.includes(id));if(!rank.length)return;
     match.over=true;match.rank=rank;this.wins=sanitizeWins(msg.wins);
@@ -949,7 +950,7 @@ function grant(xp,cr){const before=prog.lvl;let crates=0,bonus=0;prog.xp+=xp;pro
 function rollItem(){let x=Math.random()*100,rr='c';for(const [k,r] of Object.entries(RAR)){if(x<r.w){rr=k;break;}x-=r.w;}
   const pool=ITEMS.filter(i=>i.r===rr);return pool[Math.floor(Math.random()*pool.length)];}
 // what other players see
-function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||''};}
+function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||'',fl:prog.eq.bandierina||'',mi:prog.eq.mina||''};}
 function shareGear(){if(net.on)net.send({t:'gear',from:net.me,...myGear()});}
 function gearOf(id){if(id===net.me||id==='me')return myGear();const p=net.players.get(id);return p&&p.gear||null;}
 function gearTxt(id){const g=gearOf(id);if(!g)return '';return ` · Lv ${g.lv}`+(ITEM[g.ti]?' · '+ITEM[g.ti].n:'');}
@@ -1068,10 +1069,12 @@ function renderOpps(only){const box=$('opps');
     if(card.className!==want){if(pr.st==='boom'&&!card.classList.contains('boom')){const lk=card.querySelector(':scope>.lk');if(lk)lk.sc.burst('boom');}card.className=want;}
     setLook(card,lookOf(id));const ob=card.querySelector('.ob');
     const o=pr.map?unhex(pr.map,n):null,f=pr.fl?unhex(pr.fl,n):null,cells=ob.children,bd=match.boards[id];if(!bd)return;
+    const gg=gearOf(id)||{},skF=ITEM[gg.fl]?`<span class="emo">${ITEM[gg.fl].v}</span>`:'',skM=ITEM[gg.mi]?`<span class="emo">${ITEM[gg.mi].v}</span>`:'';
     for(let i=0;i<n;i++){const c=cells[i];let cls=((i%L.w)+((i/L.w)|0))%2?'alt':'';let t='';
       if(o&&o[i]){cls+=' o';if(bd.mines[i]){cls+=' m';if(i===pr.b)cls+=' boom';}else{const k=bd.cnt[i];if(k){t=k;cls+=' n'+k;}}}
       else if(f&&f[i])cls+=' f';else if(pr.st==='boom'&&bd.mines[i])cls+=' m';
-      cls=cls.trim();if(c.className!==cls)c.className=cls;if(c.textContent!==String(t))c.textContent=t;}});
+      const tk=cls.split(' '),sk=tk.includes('f')&&!tk.includes('o')?skF:tk.includes('m')?skM:'';if(sk)cls+=' sk';
+      cls=cls.trim();if(c.className!==cls)c.className=cls;const h=sk||String(t);if(c.dataset.h!==h){c.dataset.h=h;if(sk)c.innerHTML=sk;else c.textContent=t;}}});
   [...box.children].forEach(c=>{if(!ids.includes(c.dataset.id))c.remove();});}
 
 // ---------- chat ----------
@@ -1119,7 +1122,13 @@ function onCur(from,m){if(from===net.me)return;let c=curs.get(from);
 function pruneCurs(){for(const [id,c] of curs)if(!net.on||!net.players.has(id)){clearTimeout(c.t);c.el.remove();curs.delete(id);}}
 const roArena=new ResizeObserver(()=>{if(S)sizeCell();document.querySelectorAll('.oppb').forEach(sizeOpp);});roArena.observe($('arena'));
 
-setInterval(()=>{if(!net.on||!net.gotState)return;net.pub(helloMsg());const now=Date.now();
+let syncN=0;
+setInterval(()=>{if(!net.on||!net.gotState)return;net.pub(helloMsg());const now=Date.now();syncN++;
+  // re-send state regularly so a message lost on a shaky connection cannot freeze the match
+  if(match&&!match.spect&&!match.over&&now>match.start)net.sendProg();
+  if(net.isHost&&match){if(match.over&&match.endMsg)net.pub(match.endMsg);else net.evaluate();}
+  if(net.isHost&&syncN%3===0)net.publishState();
+  if(syncN%5===0)shareGear();
   if(net.isHost){net.order.slice(1).forEach(x=>{const s=net.seen.get(x.id);if(!s)net.seen.set(x.id,now);else if(now-s>100000)net.dropPlayer(x.id);});}
   else{const s=net.seen.get(net.host);if(s&&now-s>100000)setStatus('st_unstable');}},4000);
 
