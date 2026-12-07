@@ -561,26 +561,12 @@ let AC=null,muted=false,vol=.8;
 try{muted=localStorage.getItem('cm-mute')==='1';const v=parseFloat(localStorage.getItem('cm-vol'));if(v>=0&&v<=1)vol=v;}catch(e){}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AC.state==='suspended')AC.resume().catch(()=>{});return AC;}
 addEventListener('pointerdown',()=>ac(),{once:true});
-// ---------- musica di sottofondo (note MIDI suonate con un piccolo synth) ----------
+// ---------- musica di sottofondo ----------
 let bgmOn=true;try{bgmOn=localStorage.getItem('cm-bgm')!=='0';}catch(e){}
-const BGM={notes:null,len:0,t0:0,i:0,timer:null,out:null};
-function bgmGain(){return bgmOn&&!muted?.55*vol:0;}
-function bgmOut(a){if(BGM.out)return BGM.out;const g=a.createGain(),lp=a.createBiquadFilter(),d=a.createDelay(),fb=a.createGain(),wet=a.createGain();
-  lp.type='lowpass';lp.frequency.value=2400;d.delayTime.value=.24;fb.gain.value=.3;wet.gain.value=.25;g.gain.value=bgmGain();
-  g.connect(lp);lp.connect(a.destination);lp.connect(d);d.connect(fb);fb.connect(d);d.connect(wet);wet.connect(a.destination);return BGM.out=g;}
-function bgmNote(a,out,t,d,p,v){const f=440*2**((p-69)/12),bass=p<48,amp=(v/127)*(bass?.3:.16),g=a.createGain(),end=t+Math.max(d,.1);
-  const o1=a.createOscillator();o1.type='triangle';o1.frequency.value=f;o1.connect(g);
-  let o2=null;if(!bass){o2=a.createOscillator();o2.type='square';o2.frequency.value=f;const g2=a.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);}
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.01);g.gain.exponentialRampToValueAtTime(amp*.45,t+.15);g.gain.setValueAtTime(amp*.45,end);g.gain.exponentialRampToValueAtTime(.0001,end+.18);
-  g.connect(out);o1.start(t);o1.stop(end+.2);if(o2){o2.start(t);o2.stop(end+.2);}}
-function bgmTick(){const a=AC,N=BGM.notes;if(!a||!N||!BGM.out)return;const now=a.currentTime,ahead=now+1.2;
-  for(;;){if(BGM.i>=N.length){BGM.i=0;BGM.t0+=BGM.len;}const k=BGM.i,t=BGM.t0+N[k]/100;if(t>ahead)break;
-    if(t>=now-.05)bgmNote(a,BGM.out,t,N[k+1]/100,N[k+2],N[k+3]);BGM.i+=4;}}
-function bgmStart(){if(!bgmOn||BGM.timer)return;const a=ac();if(!a)return;
-  const go=()=>{if(BGM.timer||!bgmOn)return;bgmOut(a);BGM.t0=a.currentTime+.3;BGM.i=0;BGM.timer=setInterval(bgmTick,200);bgmTick();};
-  if(BGM.notes)go();else fetch('bgm.json').then(r=>r.json()).then(n=>{BGM.notes=n;BGM.len=(n[n.length-4]+n[n.length-3])/100+2.5;go();}).catch(()=>{});}
-function bgmStop(){clearInterval(BGM.timer);BGM.timer=null;if(BGM.out){const o=BGM.out;o.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>o.disconnect(),400);BGM.out=null;}}
-function bgmVol(){if(BGM.out&&AC)BGM.out.gain.setTargetAtTime(bgmGain(),AC.currentTime,.05);}
+const bgmEl=new Audio('bgm.mp3');bgmEl.loop=true;bgmEl.preload='none';
+function bgmVol(){bgmEl.volume=Math.max(0,Math.min(1,bgmOn&&!muted?.45*vol:0));}
+function bgmStart(){if(!bgmOn)return;bgmVol();const p=bgmEl.play();if(p)p.catch(()=>{});}
+function bgmStop(){bgmEl.pause();}
 addEventListener('pointerdown',()=>bgmStart(),{once:true});addEventListener('keydown',()=>bgmStart(),{once:true});
 function tone(f,d,type,v,when,slide){if(muted)return;const a=ac();if(!a)return;const t=a.currentTime+(when||0),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((v||.2)*vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);}
 function noise(d,v){if(muted)return;const a=ac();if(!a)return;const n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**2;const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;s.buffer=b;g.gain.value=(v||.5)*vol;s.connect(f).connect(g).connect(a.destination);s.start();}
