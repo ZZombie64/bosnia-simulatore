@@ -49,7 +49,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 .codein{width:8em;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 /* layout */
 .layout{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start;max-width:1500px;margin:0 auto;padding:18px max(16px,3vw) 40px}
-.stage,.side{display:grid;gap:16px;align-content:start}
+.stage,.side{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
 .side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding-bottom:4px;scrollbar-width:thin}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 4px 0 rgba(0,0,0,.06)}
 .card h2{font-size:20px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -295,6 +295,9 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .card h2,.card h3{letter-spacing:.01em}
 .st{font-size:16px}
 .toast{font-size:16px;font-weight:600}
+.res .row{display:flex;flex-wrap:wrap;gap:8px}.res .row button{flex:1 1 auto;white-space:nowrap}
+.winfx strong{background:rgba(27,18,10,.78);padding:6px 20px;border-radius:20px;max-width:92vw}
+@media(max-width:640px){.res{padding:16px}.res h2{font-size:24px}.res .row button{flex:1 1 100%}.winfx .pic{width:min(60vw,260px)}.oppb .hd{font-size:17px}.lobby .link{flex-wrap:wrap}}
 </style>
 </head>
 <body>
