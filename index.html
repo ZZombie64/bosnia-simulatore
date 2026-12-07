@@ -229,6 +229,13 @@ body.drag::after{content:attr(data-drop);position:fixed;left:50%;bottom:24px;tra
 .flyers{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 .flyer{position:absolute;left:100%;white-space:nowrap;font-weight:700;color:#fff;background:color-mix(in srgb,var(--c) 78%,transparent);padding:6px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.2);text-shadow:0 1px 2px rgba(0,0,0,.4);opacity:.88;animation:flyby var(--d) linear forwards}
 .flyer b{margin-right:10px;opacity:.8;font-size:.7em}
+.kfeed{position:absolute;left:100%;display:flex;align-items:center;gap:12px;white-space:nowrap;font-weight:800;font-size:clamp(20px,3.4vw,34px);color:#fff;padding:10px 26px;border-radius:999px;background:linear-gradient(90deg,#7a0f0f,#d8342b 45%,#7a0f0f);border:3px solid #ffd34a;box-shadow:0 6px 0 rgba(0,0,0,.3),0 0 30px rgba(255,60,40,.55);text-shadow:0 2px 0 rgba(0,0,0,.45);animation:kfly 4.2s cubic-bezier(.2,.8,.3,1) forwards;z-index:2}
+.kfeed .kfav{width:1.6em;height:1.6em;border-radius:50%;display:inline-grid;place-items:center;font-size:.8em;background-size:cover;background-position:center;flex:none;box-shadow:0 0 0 2px #fff}
+.kfeed .kv{text-decoration:line-through;text-decoration-thickness:3px;opacity:.9}
+.kfeed .kx{font-size:1.2em;animation:kpulse .5s ease-in-out infinite alternate}
+.kfeed.self{border-color:#8cf;background:linear-gradient(90deg,#3a0a5a,#8a2be2 45%,#3a0a5a)}
+@keyframes kfly{0%{transform:translateX(0)}22%{transform:translateX(calc(-50vw - 50%))}74%{transform:translateX(calc(-50vw - 50% - 60px))}100%{transform:translateX(calc(-100vw - 100% - 60px))}}
+@keyframes kpulse{to{transform:scale(1.3) rotate(-8deg)}}
 @keyframes flyby{to{transform:translateX(calc(-100vw - 100% - 40px))}}
 .curs{position:absolute;left:0;top:0;width:0;height:0;z-index:55;pointer-events:none}
 .cur{position:absolute;left:0;top:0;pointer-events:none;transition:transform .12s linear,opacity .3s;will-change:transform;opacity:0}
@@ -384,6 +391,12 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 .gsw.off{cursor:default}.gsw.off i{opacity:.6}
 .c.hit{animation:chit .6s ease-out}@keyframes chit{0%{box-shadow:inset 0 0 0 4px #e5452e,0 0 18px #e5452e}100%{box-shadow:none}}
 .kills{color:#ff8474;font-weight:700}
+.thp{display:grid;grid-template-columns:repeat(3,12px);border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.thp i{width:12px;height:12px;background:var(--g1)}.thp i.a{background:var(--g2)}.thp i.o{background:var(--e1)}.thp i.o.a{background:var(--e2)}
+.spec{position:fixed;left:14px;bottom:14px;z-index:70;width:min(340px,calc(100vw - 28px));background:var(--card);color:var(--ink);border-radius:16px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.4);border:2px solid var(--line);display:grid;gap:8px;animation:pop .3s ease-out}
+.spec h4{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}.spec h4 i{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.spec .reel{padding:8px 0}.spec .it{width:76px;font-size:11px}.spec .it .pv{font-size:26px;height:32px}
+.spec p{margin:0;font-weight:700;font-size:14px;text-align:center;min-height:18px}
 </style>
 </head>
 <body>
@@ -530,7 +543,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   msgSpect:'Guardi questo round: entri dal prossimo.',msgCleared:s=>`Campo ripulito in ${s} secondi!`,msgBoomVs:'Sei esploso! Guarda come se la cavano gli altri…',msgBoomEnd:'Sei esploso.',msgRoundOver:'Round finito.',msgBoomSolo:'Boom! Riprova con “Nuova partita”.',record:(l,s)=>`Record ${l}: ${s} s`,go:'VIA!',
   st_creating:'Creo la stanza…',st_created:'Stanza creata: manda il link o il codice agli amici.',st_noServer:'Non riesco a raggiungere il server di gioco. Controlla la connessione e riprova.',st_joining:c=>`Entro nella stanza ${c}…`,st_in:c=>`Sei nella stanza ${c}.`,
   st_notFound:c=>`Stanza ${c} non trovata: controlla il codice e che chi l’ha creata abbia la pagina aperta.`,st_back:'Di nuovo collegato.',st_lost:'Connessione persa, mi ricollego…',st_left:'Sei uscito dalla stanza.',st_closed:'Chi aveva creato la stanza l’ha chiusa.',st_unstable:'La connessione con chi ha creato la stanza è instabile…',st_code6:'Il codice ha 6 caratteri.',
-  t_joined:n=>`${n} è entrato nella stanza`,t_left:n=>`${n} è uscito`,t_boom:n=>`${n} è esploso!`,t_cleared:n=>`${n} ha ripulito il campo!`,
+  t_joined:n=>`${n} è entrato nella stanza`,t_left:n=>`${n} è uscito`,t_boom:n=>`${n} è esploso!`,kfBoom:' è esploso!',t_cleared:n=>`${n} ha ripulito il campo!`,
   t_sending:k=>`Invio ${k==='bg'?'lo sfondo':'il suono'} agli altri…`,t_incoming:(k,n)=>`Arriva ${k==='bg'?'lo sfondo':'il suono'} di ${n}…`,t_arrived:(k,n)=>`${k==='bg'?'Sfondo':'Suono'} di ${n} arrivato`,
   won:'Hai vinto!',winsName:n=>`Vince ${n}`,winsNameX:n=>`Vince ${n}!`,r_clear:s=>`· campo ripulito in ${s} s`,r_boom:p=>`· esploso al ${p}%`,r_gone:'· uscito',rematch:'Rivincita',watch:'Guarda i campi',
   opp_boom:'Esploso!',opp_win:'Campo ripulito!',opp_gone:'Uscito',opp_over:'Round finito',opp_play:'Sta giocando…',
@@ -541,7 +554,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   crHave:n=>n===1?'Hai 1 cassa':`Hai ${n} casse`,crOpen:'Apri una cassa',crBuy:n=>`Compra cassa · ${n} 🪙`,crHint:'Giocando guadagni XP e crediti 🪙. Ogni livello ti regala una cassa.',
   crNoMoney:'Non hai abbastanza crediti',crGot:'Hai trovato',crDup:n=>`Ce l’avevi già: +${n} 🪙`,crAgain:'Apri un’altra',equip:'Usalo',inUse:'In uso',none:'Nessuno',
   invHint:'Tutto quello che usi lo vedono anche gli altri: titolo, cornice, e bandierine e mine sul tuo campo.',
-  cat_titolo:'Titoli',cat_cornice:'Cornici',cat_bandierina:'Bandierine',cat_mina:'Mine',r_c:'Comune',r_r:'Raro',r_e:'Epico',r_l:'Leggendario',
+  cat_titolo:'Titoli',cat_tema:'Temi caselle',t_unbox:n=>`🎁 ${n} sta aprendo una cassa…`,t_unboxGot:(n,i,r)=>`${n} ha trovato ${i} (${r})`,unboxDup:'doppione',cat_cornice:'Cornici',cat_bandierina:'Bandierine',cat_mina:'Mine',r_c:'Comune',r_r:'Raro',r_e:'Epico',r_l:'Leggendario',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Livello ${l}! +${c} ${c===1?'cassa':'casse'}`,
   lookTitle:'Sfondo',whereLobby:'La vedrai sotto il tuo campo appena parte la partita',pfpPick:'Cambia la tua foto profilo',pfpReset:'Rimetti la foto di Discord / nessuna foto',t_pfpBad:'Non riesco a leggere questa immagine',dropHint:'Lascia qui: foto e GIF vanno nello sfondo, audio e video nella soundboard',t_dropWhat:'Trascina una foto, una GIF, un audio o un video',bgUp:'Carica immagine o GIF',whereField:'Usa come sfondo pagina',wherePage:'Metti sotto il campo',anim:'Animazione',an_spenta:'spenta',an_rimbalzo:'rimbalzo',an_bolle:'bolle',an_respiro:'respiro',an_pioggia:'pioggia',an_vortice:'vortice',an_onda:'onda',an_fuochi:'fuochi d’artificio',an_scontro:'scontri',an_orbita:'orbite',none:'Nessuno',yourBg:'Il tuo sfondo',bgOf:n=>`Sfondo di ${n}`,removeInv:'Togli dal tuo inventario',
   invEmpty:'Carica un’immagine o una GIF: la vedono anche gli altri, e puoi usare quelle che caricano loro.',t_notImg:'Quel file non è un’immagine o una GIF.',t_badGif:'Non riesco a leggere questa GIF.',t_badImg:'Non riesco ad aprire questa immagine.',
@@ -555,7 +568,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   msgSpect:'You are watching this round: you join the next one.',msgCleared:s=>`Board cleared in ${s} seconds!`,msgBoomVs:'You blew up! See how the others are doing…',msgBoomEnd:'You blew up.',msgRoundOver:'Round over.',msgBoomSolo:'Boom! Try again with “New game”.',record:(l,s)=>`Best on ${l}: ${s} s`,go:'GO!',
   st_creating:'Creating the room…',st_created:'Room created: send the link or the code to your friends.',st_noServer:'Can’t reach the game server. Check your connection and try again.',st_joining:c=>`Joining room ${c}…`,st_in:c=>`You are in room ${c}.`,
   st_notFound:c=>`Room ${c} not found: check the code and that the host still has the page open.`,st_back:'Reconnected.',st_lost:'Connection lost, reconnecting…',st_left:'You left the room.',st_closed:'The host closed the room.',st_unstable:'The connection to the host is unstable…',st_code6:'The code has 6 characters.',
-  t_joined:n=>`${n} joined the room`,t_left:n=>`${n} left`,t_boom:n=>`${n} blew up!`,t_cleared:n=>`${n} cleared the board!`,
+  t_joined:n=>`${n} joined the room`,t_left:n=>`${n} left`,t_boom:n=>`${n} blew up!`,kfBoom:' blew up!',t_cleared:n=>`${n} cleared the board!`,
   t_sending:k=>`Sending your ${k==='bg'?'background':'sound'} to the others…`,t_incoming:(k,n)=>`${n}’s ${k==='bg'?'background':'sound'} is on its way…`,t_arrived:(k,n)=>`${n}’s ${k==='bg'?'background':'sound'} arrived`,
   won:'You won!',winsName:n=>`${n} wins`,winsNameX:n=>`${n} wins!`,r_clear:s=>`· cleared in ${s} s`,r_boom:p=>`· blew up at ${p}%`,r_gone:'· left',rematch:'Rematch',watch:'Look at the boards',
   opp_boom:'Blew up!',opp_win:'Board cleared!',opp_gone:'Left',opp_over:'Round over',opp_play:'Playing…',
@@ -566,7 +579,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   crHave:n=>n===1?'You have 1 crate':`You have ${n} crates`,crOpen:'Open a crate',crBuy:n=>`Buy crate · ${n} 🪙`,crHint:'Playing earns XP and credits 🪙. Every level gives you a crate.',
   crNoMoney:'Not enough credits',crGot:'You got',crDup:n=>`Already owned: +${n} 🪙`,crAgain:'Open another',equip:'Use it',inUse:'In use',none:'None',
   invHint:'Everyone sees what you equip: title, frame, and the flags and mines on your board.',
-  cat_titolo:'Titles',cat_cornice:'Frames',cat_bandierina:'Flags',cat_mina:'Mines',r_c:'Common',r_r:'Rare',r_e:'Epic',r_l:'Legendary',
+  cat_titolo:'Titles',cat_tema:'Board themes',t_unbox:n=>`🎁 ${n} is opening a crate…`,t_unboxGot:(n,i,r)=>`${n} found ${i} (${r})`,unboxDup:'duplicate',cat_cornice:'Frames',cat_bandierina:'Flags',cat_mina:'Mines',r_c:'Common',r_r:'Rare',r_e:'Epic',r_l:'Legendary',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Level ${l}! +${c} crate${c===1?'':'s'}`,
   lookTitle:'Background',whereLobby:'You will see it under your board when the match starts',pfpPick:'Change your profile picture',pfpReset:'Back to your Discord picture / no picture',t_pfpBad:'Could not read that image',dropHint:'Drop here: photos and GIFs go to the background, audio and video to the soundboard',t_dropWhat:'Drop a photo, GIF, audio or video',bgUp:'Upload image or GIF',whereField:'Use as page background',wherePage:'Put under the board',anim:'Animation',an_spenta:'off',an_rimbalzo:'bounce',an_bolle:'bubbles',an_respiro:'breathe',an_pioggia:'rain',an_vortice:'whirl',an_onda:'wave',an_fuochi:'fireworks',an_scontro:'crash',an_orbita:'orbits',none:'None',yourBg:'Your background',bgOf:n=>`${n}’s background`,removeInv:'Remove from your inventory',
   invEmpty:'Upload an image or a GIF: the others see it too, and you can use the ones they upload.',t_notImg:'That file is not an image or a GIF.',t_badGif:'Couldn’t read this GIF.',t_badImg:'Couldn’t open this image.',
@@ -810,10 +823,11 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
       case 'chunk':this.onChunk(m);break;
       case 'need':this.onNeed(m);break;
       case 'bg':{const p=this.player(from);p.bg=okImg(m.src)&&Number.isFinite(m.ts)?{src:m.src,t:m.ts}:null;if(!p.bg)this.have.delete(from+'/bg');bgChanged();break;}
-      case 'gear':{const p=this.player(from),lv=Math.floor(+m.lv);p.gear={lv:lv>=1&&lv<=9999?lv:1,ti:ITEM[m.ti]&&ITEM[m.ti].c==='titolo'?m.ti:'',co:ITEM[m.co]&&ITEM[m.co].c==='cornice'?m.co:'',fl:ITEM[m.fl]&&ITEM[m.fl].c==='bandierina'?m.fl:'',mi:ITEM[m.mi]&&ITEM[m.mi].c==='mina'?m.mi:''};gearChanged();break;}
+      case 'gear':{const p=this.player(from),lv=Math.floor(+m.lv);p.gear={lv:lv>=1&&lv<=9999?lv:1,ti:ITEM[m.ti]&&ITEM[m.ti].c==='titolo'?m.ti:'',co:ITEM[m.co]&&ITEM[m.co].c==='cornice'?m.co:'',fl:ITEM[m.fl]&&ITEM[m.fl].c==='bandierina'?m.fl:'',mi:ITEM[m.mi]&&ITEM[m.mi].c==='mina'?m.mi:'',th:ITEM[m.th]&&ITEM[m.th].c==='tema'?m.th:''};gearChanged();break;}
       case 'look':{const p=this.player(from);p.an=ANIMS.includes(m.an)?m.an:'spenta';p.ref=typeof m.ref==='string'?m.ref.slice(0,40):null;refreshLooks();break;}
       case 'snd':{const p=this.player(from);p.snd=okSnd(m.src)?m.src:null;p.sndName=cleanName(m.label);if(!p.snd)this.have.delete(from+'/snd');renderPads();break;}
       case 'play':if(typeof m.who==='string')playSound(m.who,from);break;
+      case 'unbox':if(ITEM[m.item]&&!ITEM[m.item].x)specUnbox(from,m.item,!!m.dup);break;
       case 'grief':if(match&&match.grief&&m.id===match.id&&match.players.includes(from)&&match.players.includes(m.to)&&Number.isInteger(m.cell))griefHit(from,m.to,m.cell,Number.isInteger(m.v)?m.v:0);break;
       case 'pong':{if(!match||m.id!==match.id||!match.players.includes(from))break;const p=this.player(from);
         const ok=Array.isArray(m.b)&&m.b.length===4&&m.b.every(Number.isFinite)&&Number.isFinite(m.p)&&Number.isFinite(m.c)&&Number.isInteger(m.s);
@@ -888,8 +902,8 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
     match.prog.set(from,{o:msg.o,tot,st:msg.st,ms:msg.ms,map:msg.map,fl:msg.fl||null,b:msg.b,by});
     if(prev&&!reduce){if(msg.st==='boom')xBoom(from);else if(msg.o-prev.o>=6&&!match.grief)xShotFrom(from,msg.o);}
     if(from===this.me&&prev&&match.grief&&msg.st==='play'&&msg.o-prev.o>=6)griefFire(msg.o);
-    if(msg.st==='boom'&&by&&!(prev&&prev.st==='boom')){if(by===this.me)toast(T('t_myKill',this.nameOf(from)));else if(from!==this.me)toast(T('t_kill',this.nameOf(by),this.nameOf(from)));}
-    if(from!==this.me){if(msg.st==='boom'){if(!by)toast(T('t_boom',this.nameOf(from)));sfx.other();}else if(msg.st==='win')toast(T('t_cleared',this.nameOf(from)));}
+    if(msg.st==='boom')killFeed(by,from);
+    if(from!==this.me){if(msg.st==='boom'){sfx.other();}else if(msg.st==='win')toast(T('t_cleared',this.nameOf(from)));}
     renderOpps(from);if(this.isHost)this.evaluate();},
   evaluate(){if(!match||match.over)return;const P=match.players.map(id=>({id,...(match.prog.get(id)||{o:0,st:'play',ms:0})}));
     if(!P.some(p=>p.st==='win')&&!P.every(p=>p.st!=='play'))return;
@@ -986,7 +1000,7 @@ function griefHit(from,to,cell,v){xShoot(from,to,false,XKINDS[v%XKINDS.length]);
 function xConquer(w){if(!match)return;match.players.filter(id=>id!==w).forEach((id,i)=>setTimeout(()=>xShoot(w,id,true),i*110));}
 // ---------- progress: levels, credits, crates, inventory (saved on this device) ----------
 const RAR={c:{col:'#8f9a95',w:60},r:{col:'#3b8cff',w:27},e:{col:'#a64dff',w:10},l:{col:'#ffa514',w:3}};
-const CATS=['titolo','cornice','bandierina','mina'];
+const CATS=['titolo','cornice','tema','bandierina','mina'];
 const ITEMS=[
  {id:'ti_rum',c:'titolo',r:'c',n:'Rumeno'},{id:'ti_ser',c:'titolo',r:'c',n:'Serbo'},{id:'ti_cro',c:'titolo',r:'c',n:'Croato'},{id:'ti_slo',c:'titolo',r:'c',n:'Sloveno'},{id:'ti_mon',c:'titolo',r:'c',n:'Montenegrino'},
  {id:'ti_alb',c:'titolo',r:'c',n:'Albanese'},{id:'ti_mac',c:'titolo',r:'c',n:'Macedone'},{id:'ti_bul',c:'titolo',r:'c',n:'Bulgaro'},{id:'ti_gre',c:'titolo',r:'c',n:'Greco'},{id:'ti_kos',c:'titolo',r:'c',n:'Kosovaro'},
@@ -1004,6 +1018,7 @@ const ITEMS=[
  {id:'mi_bomba',c:'mina',r:'c',n:'Bomba',v:'💣'},
  {id:'mi_bisc',c:'mina',r:'r',n:'Biscotto',v:'🍪'},
  {id:'mi_wa',c:'mina',r:'l',n:'WhatsApp',v:'<svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true"><path fill="#25d366" d="M16 2.5a13.5 13.5 0 0 0-11.6 20.4L2.5 29.5l6.8-1.8A13.5 13.5 0 1 0 16 2.5z"/><path fill="#fff" d="M11.7 9.3c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.7 4.3 6.7 5.9 3.3 1.3 4 1 4.7 1 .7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.3-2.2-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7l-1.1-2.7z"/></svg>'}];
+ITEMS.push({id:'th_rosso',c:'tema',r:'c',n:'Rosso',v:'#e2574c,#d24a40,#ef7a70,#f6dccf,#efd0c1,#5a3a35,#523430'},{id:'th_blu',c:'tema',r:'c',n:'Blu',v:'#4f8fe0,#4482d2,#73a8ee,#dfe8f4,#d3def0,#34405a,#2f3a52'},{id:'th_viola',c:'tema',r:'c',n:'Viola',v:'#9a6ad6,#8d5ec9,#b38ae6,#ebe0f5,#e1d4f0,#463a58,#403451'},{id:'th_grigio',c:'tema',r:'c',n:'Grigio',v:'#9aa3ab,#8c959d,#b3bbc2,#ececec,#e2e2e2,#454545,#3e3e3e'},{id:'th_notte',c:'tema',r:'r',n:'Notte',v:'#2b3a67,#24325a,#3b4d85,#c9cfe0,#bcc3d8,#1d2235,#191d2e'},{id:'th_sabbia',c:'tema',r:'r',n:'Sabbia',v:'#e3c27a,#d8b56b,#efd49a,#fbf2dc,#f5e9cc,#5a4e38,#524631'},{id:'th_ciliegio',c:'tema',r:'r',n:'Ciliegio',v:'#f29bb8,#e88aa9,#f8b6cc,#fdeef3,#f8e2ea,#5a3d47,#523740'},{id:'th_bih',c:'tema',r:'e',n:'Bosnia',v:'#1f4fb4,#fecb00,#4a76d6,#ffffff,#f2f2f2,#2c3550,#272f48'},{id:'th_md',c:'tema',r:'e',n:'Moldavia',v:'#0046ae,#ffd200,#2f6bd0,#fde4e8,#f9d6dc,#4a2c33,#43272d'},{id:'th_ghiaccio',c:'tema',r:'e',n:'Ghiaccio',v:'#a8e4f5,#94d8ec,#c5eff9,#ffffff,#f1fafd,#2d4550,#283e48'},{id:'th_lava',c:'tema',r:'e',n:'Lava',v:'#3a1f1a,#2e1814,#5a2a1e,#ffb27a,#ff9e5e,#6a2c18,#5e2614'},{id:'th_ua',c:'tema',r:'l',n:'Ucraina',v:'#0057b7,#0a63c4,#2d7ad6,#ffe36e,#ffd84a,#5a4c10,#524510'},{id:'th_oro',c:'tema',r:'l',n:'Oro',v:'#d4a017,#c39012,#f0c040,#fff6d6,#fbefc4,#4d4120,#45391b'},{id:'th_gal',c:'tema',r:'l',n:'Galassia',v:'#1a0f3d,#241552,#3a2580,#e2d8ff,#d6c9fb,#2d2450,#271f47'});
 const ITEM=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
 const CRATE_COST=100,DUP_BACK=20;
 let prog={xp:0,lvl:1,cr:0,crates:1,inv:[],eq:{}};
@@ -1020,21 +1035,24 @@ function grant(xp,cr){const before=prog.lvl;let crates=0,bonus=0;prog.xp+=xp;pro
 function rollItem(){let x=Math.random()*100,rr='c';for(const [k,r] of Object.entries(RAR)){if(x<r.w){rr=k;break;}x-=r.w;}
   const pool=ITEMS.filter(i=>i.r===rr&&!i.x);return pool[Math.floor(Math.random()*pool.length)];}
 // what other players see
-function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||'',fl:prog.eq.bandierina||'',mi:prog.eq.mina||''};}
+function myGear(){return{lv:prog.lvl,ti:prog.eq.titolo||'',co:prog.eq.cornice||'',fl:prog.eq.bandierina||'',mi:prog.eq.mina||'',th:prog.eq.tema||''};}
 function shareGear(){if(net.on)net.send({t:'gear',from:net.me,...myGear()});}
 function gearOf(id){if(id===net.me||id==='me')return myGear();const p=net.players.get(id);return p&&p.gear||null;}
 function gearTxt(id){const g=gearOf(id);if(!g)return '';return ` · Lv ${g.lv}`+(ITEM[g.ti]?' · '+ITEM[g.ti].n:'');}
 function frameOf(id){const g=gearOf(id);return g&&ITEM[g.co]?ITEM[g.co].v:'';}
 function paintFrame(el,v){[...el.classList].filter(c=>c==='fr'||c.startsWith('fr-')).forEach(c=>el.classList.remove(c));el.style.removeProperty('--frc');if(!v)return;
   if(v[0]==='#'){el.classList.add('fr');el.style.setProperty('--frc',v);}else el.classList.add('fr-'+v);}
-function gearChanged(){renderLobby();renderOpps();applyView();renderChat();}
+function gearChanged(){paintTheme($('housing'),prog.eq.tema);renderLobby();renderOpps();applyView();renderChat();}
 // my own board
 function flagH(){const it=ITEM[prog.eq.bandierina];return it?`<span class="emo">${it.v}</span>`:FLAG;}
 function mineH(){const it=ITEM[prog.eq.mina];return it?`<span class="emo">${it.v}</span>`:MINE;}
 // header button + window
 function paintBag(){$('bagLv').textContent='Lv '+prog.lvl;$('bagCr').textContent='🪙 '+prog.cr;const d=$('bagDot');d.hidden=!prog.crates;d.textContent=prog.crates;renderBag();}
 let bagTab='crates',spinning=false,lastWin=null;
+function themeVars(id){const it=ITEM[id];if(!it||it.c!=='tema')return '';const v=it.v.split(',');return `--g1:${v[0]};--g2:${v[1]};--gh:${v[2]};--e1:light-dark(${v[3]},${v[5]});--e2:light-dark(${v[4]},${v[6]})`;}
+function paintTheme(el,id){const st=themeVars(id);if(el.dataset.th===st)return;el.dataset.th=st;['--g1','--g2','--gh','--e1','--e2'].forEach(k=>el.style.removeProperty(k));if(st)st.split(';').forEach(d=>{const i=d.indexOf(':');el.style.setProperty(d.slice(0,i),d.slice(i+1));});}
 function preview(it){if(it.c==='titolo')return `<div class="pv t">${it.n}</div>`;
+  if(it.c==='tema')return `<div class="pv"><div class="thp" style="${themeVars(it.id)}"><i></i><i class="a"></i><i class="o"></i><i class="a"></i><i class="o a"></i><i></i><i class="o"></i><i class="a"></i><i></i></div></div>`;
   if(it.c==='cornice')return `<div class="pv"><div class="ring ${it.v[0]==='#'?'fr':'fr-'+it.v}" style="--frc:${it.v[0]==='#'?it.v:'transparent'}"></div></div>`;return `<div class="pv">${it.v}</div>`;}
 function tileHTML(it,opt){const own=prog.inv.includes(it.id),on=prog.eq[it.c]===it.id,lock=opt.inv&&!own;
   return `<${opt.inv?'button':'div'} class="it${lock?' lock':''}${on&&opt.inv?' on':''}" data-id="${it.id}" style="--rc:${RAR[it.r].col}">${preview(it)}<span>${it.c==='titolo'?'':it.n}</span><small>${opt.inv&&on?T('inUse'):T('r_'+it.r)}</small></${opt.inv?'button':'div'}>`;}
@@ -1058,6 +1076,7 @@ function renderBag(){if($('bag').hidden||spinning)return;
 function equip(id){const it=ITEM[id];if(!it||!prog.inv.includes(id))return;prog.eq[it.c]=id;saveProg();sfx.flag();afterEquip();}
 function afterEquip(){renderBag();shareGear();gearChanged();if(S)render();}
 function openCrate(){if(spinning||prog.crates<1)return;ac();prog.crates--;const win=rollItem(),dup=prog.inv.includes(win.id);if(dup)prog.cr+=DUP_BACK;else prog.inv.push(win.id);saveProg();
+  if(net.on)net.pub({t:'unbox',from:net.me,item:win.id,dup:dup?1:0,seed:Math.floor(Math.random()*1e9)});
   lastWin=null;renderBag();spinning=true;paintBag();
   const reel=$('reel'),strip=$('strip'),K=38,tiles=[];reel.hidden=false;$('crateIco').hidden=true;$('crOpen').disabled=true;$('crBuy').disabled=true;
   for(let i=0;i<K+6;i++)tiles.push(i===K?win:rollItem());strip.innerHTML=tiles.map(it=>tileHTML(it,{})).join('');
@@ -1141,7 +1160,7 @@ function renderOpps(only){const box=$('opps');
     if(card.className!==want){if(pr.st==='boom'&&!card.classList.contains('boom')){const lk=card.querySelector(':scope>.lk');if(lk)lk.sc.burst('boom');}card.className=want;}
     setLook(card,lookOf(id));const ob=card.querySelector('.ob');
     const o=pr.map?unhex(pr.map,n):null,f=pr.fl?unhex(pr.fl,n):null,cells=ob.children,bd=match.boards[id];if(!bd)return;
-    const gg=gearOf(id)||{},skF=ITEM[gg.fl]?`<span class="emo">${ITEM[gg.fl].v}</span>`:'',skM=ITEM[gg.mi]?`<span class="emo">${ITEM[gg.mi].v}</span>`:'';
+    paintTheme(card,(gearOf(id)||{}).th);const gg=gearOf(id)||{},skF=ITEM[gg.fl]?`<span class="emo">${ITEM[gg.fl].v}</span>`:'',skM=ITEM[gg.mi]?`<span class="emo">${ITEM[gg.mi].v}</span>`:'';
     for(let i=0;i<n;i++){const c=cells[i];let cls=((i%L.w)+((i/L.w)|0))%2?'alt':'';let t='';
       if(o&&o[i]){cls+=' o';if(bd.mines[i]){cls+=' m';if(i===pr.b)cls+=' boom';}else{const k=bd.cnt[i];if(k){t=k;cls+=' n'+k;}}}
       else if(f&&f[i])cls+=' f';else if(pr.st==='boom'&&bd.mines[i])cls+=' m';
@@ -1214,6 +1233,23 @@ addEventListener('keydown',e=>{if(!PONG.on)return;if(e.key==='ArrowLeft'||e.key=
 addEventListener('keyup',e=>{if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))PONG.kd=0;});
 setInterval(pongUI,400);
 
+paintTheme($('housing'),prog.eq.tema);
+// ---------- watch other people's crates ----------
+const specQ=[];let specOn=false;
+function specUnbox(from,item,dup){specQ.push({from,item,dup});if(specQ.length>4)specQ.splice(1,specQ.length-4);if(!specOn)specNext();}
+function specNext(){const j=specQ.shift();if(!j){specOn=false;return;}specOn=true;const win=ITEM[j.item];
+  if(inGame()){toast(T('t_unboxGot',net.nameOf(j.from),win.n,T('r_'+win.r)));setTimeout(specNext,1500);return;}
+  const box=document.createElement('div');box.className='spec';box.setAttribute('role','status');
+  box.innerHTML='<h4><i></i><span></span></h4><div class="reel"><div class="strip"></div><i class="needle"></i></div><p></p>';
+  const av=box.querySelector('h4 i');paintAv(av,j.from,net.nameOf(j.from),net.colorOf(j.from));box.querySelector('h4 span').textContent=T('t_unbox',net.nameOf(j.from));
+  document.body.append(box);const reel=box.querySelector('.reel'),strip=box.querySelector('.strip'),K=30,tiles=[];
+  for(let i=0;i<K+5;i++)tiles.push(i===K?win:rollItem());strip.innerHTML=tiles.map(it=>tileHTML(it,{})).join('');
+  const tw=strip.children[0].offsetWidth+8,off=K*tw+8+tw/2-reel.clientWidth/2+rnd(-tw*.3,tw*.3),dur=reduce?.3:4.2;
+  strip.style.transform='translateX(0)';void strip.offsetWidth;strip.style.transition=`transform ${dur}s cubic-bezier(.1,.7,.12,1)`;strip.style.transform=`translateX(${-off}px)`;
+  setTimeout(()=>{strip.children[K].classList.add('won');box.querySelector('p').textContent=T('t_unboxGot',net.nameOf(j.from),win.n,T('r_'+win.r))+(j.dup?' · '+T('unboxDup'):'');
+    box.querySelector('p').style.color=RAR[win.r].col;if(win.r==='l'||win.r==='e')sfx.win();else sfx.flag();
+    setTimeout(()=>{box.style.transition='opacity .4s';box.style.opacity='0';setTimeout(()=>{box.remove();specNext();},400);},2600);},dur*1000+100);}
+
 // ---------- chat ----------
 const chatLog=[];let lastChat=0;
 function addChat(from,text){chatLog.push({from,nm:net.nameOf(from),col:net.colorOf(from),text});if(chatLog.length>80)chatLog.shift();renderChat();flyText(net.nameOf(from),text,net.colorOf(from));if(from!==net.me)sfx.chat();}
@@ -1221,6 +1257,14 @@ function renderChat(){const box=$('chatLog'),inRoom=net.on&&net.gotState;$('chat
   if(!chatLog.length){const p=document.createElement('p');p.className='empty';p.textContent=inRoom?T('chatEmpty'):T('chatOff');box.replaceChildren(p);return;}
   box.replaceChildren(...chatLog.map(m=>{const d=document.createElement('div');d.className='cm';const av=document.createElement('i');av.className='cav';paintAv(av,m.from,m.nm,m.col);const b=document.createElement('b');b.style.color=m.col;b.textContent=m.nm;d.append(av,b,document.createTextNode(m.text));return d;}));
   box.scrollTop=box.scrollHeight;}
+function killFeed(by,vic){const el=document.createElement('div');el.className='kfeed'+(by===net.me||vic===net.me?' self':'');
+  const av=id=>{const a=document.createElement('span');a.className='kfav';paintAv(a,id,net.nameOf(id),net.colorOf(id));return a;};
+  const nm=(id,c)=>{const b=document.createElement('span');b.textContent=net.nameOf(id);if(c)b.className=c;return b;};
+  const x=document.createElement('span');x.className='kx';x.textContent=by?'💥🔫':'💣';
+  if(by)el.append(av(by),nm(by),x,av(vic),nm(vic,'kv'),document.createTextNode('💀'));else el.append(x,av(vic),nm(vic,'kv'),document.createTextNode(T('kfBoom')));
+  const live=[...$('flyers').querySelectorAll('.kfeed')].length;el.style.top=(16+live*11)+'vh';
+  if(reduce)el.style.animation='kfly 4.2s steps(1) forwards';
+  $('flyers').append(el);el.addEventListener('animationend',()=>el.remove());setTimeout(()=>el.remove(),6000);}
 function flyText(nm,text,col){if(reduce)return;const el=document.createElement('div');el.className='flyer';el.style.setProperty('--c',col);
   el.style.top=(10+Math.random()*75)+'vh';el.style.fontSize=(20+Math.random()*16|0)+'px';el.style.setProperty('--d',(8+Math.random()*4).toFixed(1)+'s');
   const b=document.createElement('b');b.textContent=nm;el.append(b,document.createTextNode(text));$('flyers').append(el);
