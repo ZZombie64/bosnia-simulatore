@@ -806,7 +806,12 @@ const net={client:null,on:false,code:'',broker:0,me:'p'+rid(10),isHost:false,hos
       case 'play':if(typeof m.who==='string')playSound(m.who,from);break;
       case 'pong':{if(!match||m.id!==match.id||!match.players.includes(from))break;const p=this.player(from);
         const ok=Array.isArray(m.b)&&m.b.length===4&&m.b.every(Number.isFinite)&&Number.isFinite(m.p)&&Number.isFinite(m.c)&&Number.isInteger(m.s);
-        const was=!!(p.pong&&p.pong.on);p.pong=m.on&&ok?{b:m.b,p:m.p,c:m.c,s:Math.max(0,Math.min(999,m.s)),best:Number.isInteger(m.best)?m.best:0,miss:!!m.miss,on:true,at:Date.now()}:null;
+        const was=!!(p.pong&&p.pong.on),now=performance.now();
+        if(m.on&&ok&&Number.isFinite(m.tm)){const pg=was?p.pong:{on:true,buf:[],off:Infinity};pg.at=Date.now();
+          const snap={tm:m.tm,b:m.b,p:m.p,c:m.c,s:Math.max(0,Math.min(999,m.s)),best:Number.isInteger(m.best)?m.best:0,miss:!!m.miss};
+          const last=pg.buf[pg.buf.length-1];if(last&&m.tm<last.tm-2000)pg.buf.length=0,pg.off=Infinity;
+          if(!last||m.tm>last.tm){pg.buf.push(snap);if(pg.buf.length>40)pg.buf.shift();}
+          pg.off=Math.min(pg.off+.3,now-m.tm);p.pong=pg;}else p.pong=null;
         if(p.pong&&!was)toast(T('t_pongOn',this.nameOf(from)));pongViewKick();break;}
       case 'stopsnd':stopSounds();toast(T('t_stopped',this.nameOf(from)));break;
       case 'chat':{const t=cleanText(m.text);if(t)addChat(from,t);break;}
@@ -1120,8 +1125,8 @@ function pongStart(){if(PONG.on||!pongAvail())return;ac();const host=$('housing'
   cv.onpointermove=mv;cv.onpointerdown=e=>{mv(e);try{cv.setPointerCapture(e.pointerId);}catch(x){}};
   PONG.last=0;cancelAnimationFrame(PONG.raf);PONG.raf=requestAnimationFrame(pongLoop);pongUI();pongSend(true);}
 function pongStop(){if(!PONG.on)return;PONG.on=false;cancelAnimationFrame(PONG.raf);if(PONG.cv)PONG.cv.remove();PONG.cv=null;pongSend(true);pongUI();}
-function pongSend(force){if(!net.on||!match)return;const now=Date.now();if(!force&&now-PONG.sent<120)return;PONG.sent=now;const r=v=>Math.round(v*1000)/1000,b=PONG.b||{x:.5,y:.5,vx:0,vy:0};
-  net.fast({t:'pong',from:net.me,id:match.id,on:PONG.on?1:0,b:[r(b.x),r(b.y),r(b.vx),r(b.vy)],p:r(PONG.p),c:r(PONG.c),s:PONG.s,best:PONG.best,miss:PONG.miss>0?1:0});}
+function pongSend(force){if(!net.on||!match)return;const now=Date.now();if(!force&&now-PONG.sent<66)return;PONG.sent=now;const r=v=>Math.round(v*1000)/1000,b=PONG.b||{x:.5,y:.5,vx:0,vy:0};
+  net.fast({t:'pong',from:net.me,id:match.id,on:PONG.on?1:0,b:[r(b.x),r(b.y),r(b.vx),r(b.vy)],p:r(PONG.p),c:r(PONG.c),s:PONG.s,best:PONG.best,miss:PONG.miss>0?1:0,tm:Math.round(performance.now())});}
 function pongWin(){if(prog.inv.includes('ti_jpong'))return;prog.inv.push('ti_jpong');saveProg();toast(T('t_jpong'));party(170,['#ffd24a','#fff8ec','#e5452e']);sfx.win();renderBag();}
 function pongLoop(t){if(!PONG.on)return;PONG.raf=requestAnimationFrame(pongLoop);const dt=Math.min(.04,(t-(PONG.last||t))/1000);PONG.last=t;
   if(!pongAvail()){pongStop();return;}const cv=pongCanvas(PONG.cv.parentElement);PONG.cv=cv;PONG.help=Math.max(0,PONG.help-dt);
@@ -1142,12 +1147,20 @@ function pongLoop(t){if(!PONG.on)return;PONG.raf=requestAnimationFrame(pongLoop)
   pongDraw(cv,{b:PONG.miss>0?null:b,p:PONG.p,c:PONG.c,s:PONG.s,best:PONG.best,miss:PONG.miss>0},true);pongSend(false);}
 let pvRaf=0;
 function pongViewKick(){if(!pvRaf)pvRaf=requestAnimationFrame(pongView);}
+function pongSample(pg){const B=pg.buf;if(!B.length)return null;const rt=performance.now()-pg.off-220;
+  let i=B.length-1;while(i>0&&B[i].tm>rt)i--;const a=B[i],n=B[i+1];
+  if(!n){const dt=Math.max(0,Math.min(.12,(rt-a.tm)/1000));let x=a.b[0]+a.b[2]*dt,y=a.b[1]+a.b[3]*dt;if(x<PG.R)x=2*PG.R-x;if(x>1-PG.R)x=2*(1-PG.R)-x;return{b:a.miss?null:{x,y},p:a.p,c:a.c,s:a.s,best:a.best,miss:a.miss};}
+  if(rt<a.tm)return{b:a.miss?null:{x:a.b[0],y:a.b[1]},p:a.p,c:a.c,s:a.s,best:a.best,miss:a.miss};
+  const k=Math.max(0,Math.min(1,(rt-a.tm)/Math.max(1,n.tm-a.tm))),L=(u,v)=>u+(v-u)*k;
+  // if the ball jumped (new serve) do not slide across the court
+  const jump=Math.hypot(n.b[0]-a.b[0],n.b[1]-a.b[1])>.5||a.miss!==n.miss;
+  const bx=jump?a.b[0]:L(a.b[0],n.b[0]),by=jump?a.b[1]:L(a.b[1],n.b[1]);
+  return{b:a.miss?null:{x:bx,y:by},p:L(a.p,n.p),c:L(a.c,n.c),s:a.s,best:a.best,miss:a.miss};}
 function pongView(){pvRaf=0;let any=false;const now=Date.now();
   document.querySelectorAll('.oppb').forEach(card=>{const p=net.players.get(card.dataset.id),pg=p&&p.pong,host=card.querySelector('.scroll');if(!host)return;
-    const live=pg&&pg.on&&now-pg.at<2500&&match&&!match.over;
-    if(!live){const c=host.querySelector(':scope>.pongc');if(c)c.remove();return;}any=true;
-    const dt=Math.min(.12,(now-pg.at)/1000);let x=pg.b[0]+pg.b[2]*dt,y=pg.b[1]+pg.b[3]*dt;if(x<PG.R)x=2*PG.R-x;if(x>1-PG.R)x=2*(1-PG.R)-x;
-    pongDraw(pongCanvas(host),{b:pg.miss?null:{x,y},p:pg.p,c:pg.c,s:pg.s,best:pg.best,miss:pg.miss},false);});
+    const live=pg&&pg.on&&now-pg.at<2500&&match&&!match.over;const st=live?pongSample(pg):null;
+    if(!st){const c=host.querySelector(':scope>.pongc');if(c)c.remove();return;}any=true;
+    pongDraw(pongCanvas(host),st,false);});
   if(any)pvRaf=requestAnimationFrame(pongView);}
 $('pongBtn').onclick=()=>{if(PONG.on)pongStop();else pongStart();};
 addEventListener('keydown',e=>{if(!PONG.on)return;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){PONG.kd=-1;e.preventDefault();}else if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){PONG.kd=1;e.preventDefault();}});
