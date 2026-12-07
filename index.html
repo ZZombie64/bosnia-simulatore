@@ -360,6 +360,16 @@ body.hasbg .roombar,body.hasbg .status{background:color-mix(in srgb,var(--card) 
 @keyframes frfire{0%,100%{box-shadow:0 0 0 3px #ff5a1f,0 0 10px 2px #ff9a1f,0 -4px 14px #ffd24a}50%{box-shadow:0 0 0 3px #ffb21f,0 0 16px 4px #ff5a1f,0 -7px 20px #ff3d1f}}
 @media(max-width:640px){.topr{flex-wrap:wrap!important}.topr .name{flex:1 1 150px!important}.bagb span{display:none}.it{width:86px}.crate{font-size:80px}}
 @media(prefers-reduced-motion:reduce){.bagb i,.crate,.fr-rainbow,.fr-fire,.fr-neon,.fr-ice,.fr-tox,.fr-gal,.fr-zap{animation:none}}
+.slot.pic{background-size:cover;background-position:center;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--cream) 30%,transparent)}
+.slot.pic strong,.slot.pic span{text-shadow:0 1px 3px #000}
+/* closed cells solid, opened cells clear: the picture is uncovered as you play */
+.looked .c:not(.o),.board.img .c:not(.o){background:var(--g1)}
+.looked .c.alt:not(.o),.board.img .c.alt:not(.o){background:var(--g2)}
+.looked .c.o,.looked .c.o.alt,.board.img .c.o{background:color-mix(in srgb,var(--e1) 8%,transparent)}
+.looked .c.o.boom,.board.img .c.o.boom{background:var(--red)}
+.looked .ob div,.ob.img div{background:var(--g1)}
+.looked .ob div.alt,.ob.img div.alt{background:var(--g2)}
+.looked .ob div.o,.looked .ob div.o.alt,.ob.img div.o{background:color-mix(in srgb,var(--e1) 8%,transparent)}
 </style>
 </head>
 <body>
@@ -518,7 +528,7 @@ it:{title:'Bosnia Simulatore',namePh:'Il tuo nome',langLabel:'Lingua',online:'Sf
   invHint:'Tutto quello che usi lo vedono anche gli altri: titolo, cornice, e bandierine e mine sul tuo campo.',
   cat_titolo:'Titoli',cat_cornice:'Cornici',cat_bandierina:'Bandierine',cat_mina:'Mine',r_c:'Comune',r_r:'Raro',r_e:'Epico',r_l:'Leggendario',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Livello ${l}! +${c} ${c===1?'cassa':'casse'}`,
-  lookTitle:'Sfondo',pfpPick:'Cambia la tua foto profilo',pfpReset:'Rimetti la foto di Discord / nessuna foto',t_pfpBad:'Non riesco a leggere questa immagine',dropHint:'Lascia qui: foto e GIF vanno nello sfondo, audio e video nella soundboard',t_dropWhat:'Trascina una foto, una GIF, un audio o un video',bgUp:'Carica immagine o GIF',whereField:'Usa come sfondo pagina',wherePage:'Metti sotto il campo',anim:'Animazione',an_spenta:'spenta',an_rimbalzo:'rimbalzo',an_bolle:'bolle',an_respiro:'respiro',an_pioggia:'pioggia',an_vortice:'vortice',an_onda:'onda',an_fuochi:'fuochi d’artificio',an_scontro:'scontri',an_orbita:'orbite',none:'Nessuno',yourBg:'Il tuo sfondo',bgOf:n=>`Sfondo di ${n}`,removeInv:'Togli dal tuo inventario',
+  lookTitle:'Sfondo',whereLobby:'La vedrai sotto il tuo campo appena parte la partita',pfpPick:'Cambia la tua foto profilo',pfpReset:'Rimetti la foto di Discord / nessuna foto',t_pfpBad:'Non riesco a leggere questa immagine',dropHint:'Lascia qui: foto e GIF vanno nello sfondo, audio e video nella soundboard',t_dropWhat:'Trascina una foto, una GIF, un audio o un video',bgUp:'Carica immagine o GIF',whereField:'Usa come sfondo pagina',wherePage:'Metti sotto il campo',anim:'Animazione',an_spenta:'spenta',an_rimbalzo:'rimbalzo',an_bolle:'bolle',an_respiro:'respiro',an_pioggia:'pioggia',an_vortice:'vortice',an_onda:'onda',an_fuochi:'fuochi d’artificio',an_scontro:'scontri',an_orbita:'orbite',none:'Nessuno',yourBg:'Il tuo sfondo',bgOf:n=>`Sfondo di ${n}`,removeInv:'Togli dal tuo inventario',
   invEmpty:'Carica un’immagine o una GIF: la vedono anche gli altri, e puoi usare quelle che caricano loro.',t_notImg:'Quel file non è un’immagine o una GIF.',t_badGif:'Non riesco a leggere questa GIF.',t_badImg:'Non riesco ad aprire questa immagine.',
   chatTitle:'Chat',chatPh:'Scrivi un messaggio…',send:'Invia',chatOff:'Entra in una stanza per chattare con gli altri.',chatEmpty:'Nessun messaggio. Scrivi qualcosa: vola anche sullo schermo!',player:'Giocatore'},
 en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Challenge friends',onlineHint:'Create a room and share the link: up to 4 players, each on their own board.',create:'Create a room',orCode:'or join with a code',codePh:'CODE',codeAria:'Room code',join:'Join',
@@ -543,7 +553,7 @@ en:{title:'Bosnia Simulator',namePh:'Your name',langLabel:'Language',online:'Cha
   invHint:'Everyone sees what you equip: title, frame, and the flags and mines on your board.',
   cat_titolo:'Titles',cat_cornice:'Frames',cat_bandierina:'Flags',cat_mina:'Mines',r_c:'Common',r_r:'Rare',r_e:'Epic',r_l:'Legendary',
   t_rew:(x,c)=>`+${x} XP · +${c} 🪙`,t_lvup:(l,c)=>`Level ${l}! +${c} crate${c===1?'':'s'}`,
-  lookTitle:'Background',pfpPick:'Change your profile picture',pfpReset:'Back to your Discord picture / no picture',t_pfpBad:'Could not read that image',dropHint:'Drop here: photos and GIFs go to the background, audio and video to the soundboard',t_dropWhat:'Drop a photo, GIF, audio or video',bgUp:'Upload image or GIF',whereField:'Use as page background',wherePage:'Put under the board',anim:'Animation',an_spenta:'off',an_rimbalzo:'bounce',an_bolle:'bubbles',an_respiro:'breathe',an_pioggia:'rain',an_vortice:'whirl',an_onda:'wave',an_fuochi:'fireworks',an_scontro:'crash',an_orbita:'orbits',none:'None',yourBg:'Your background',bgOf:n=>`${n}’s background`,removeInv:'Remove from your inventory',
+  lookTitle:'Background',whereLobby:'You will see it under your board when the match starts',pfpPick:'Change your profile picture',pfpReset:'Back to your Discord picture / no picture',t_pfpBad:'Could not read that image',dropHint:'Drop here: photos and GIFs go to the background, audio and video to the soundboard',t_dropWhat:'Drop a photo, GIF, audio or video',bgUp:'Upload image or GIF',whereField:'Use as page background',wherePage:'Put under the board',anim:'Animation',an_spenta:'off',an_rimbalzo:'bounce',an_bolle:'bubbles',an_respiro:'breathe',an_pioggia:'rain',an_vortice:'whirl',an_onda:'wave',an_fuochi:'fireworks',an_scontro:'crash',an_orbita:'orbits',none:'None',yourBg:'Your background',bgOf:n=>`${n}’s background`,removeInv:'Remove from your inventory',
   invEmpty:'Upload an image or a GIF: the others see it too, and you can use the ones they upload.',t_notImg:'That file is not an image or a GIF.',t_badGif:'Couldn’t read this GIF.',t_badImg:'Couldn’t open this image.',
   chatTitle:'Chat',chatPh:'Type a message…',send:'Send',chatOff:'Join a room to chat with the others.',chatEmpty:'No messages yet. Say something: it flies across the screen too!',player:'Player'}};
 let lang='it';try{const l=localStorage.getItem('cm-lang');if(l==='it'||l==='en')lang=l;else if(!/^it/i.test(navigator.language||'it'))lang='en';}catch(e){}
@@ -1044,7 +1054,7 @@ function renderLobby(){if(!net.on||!net.gotState)return;
     el.className='slot'+(prev.has(x.id)||first?'':' new');el.dataset.id=x.id;
     const av=document.createElement('div');av.className='av';paintAv(av,x.id,x.name,x.color);
     const nm=document.createElement('strong');nm.textContent=x.id===net.me?meLabel():x.name;
-    const tag=document.createElement('span');tag.textContent=x.id===net.host?T('hostTag'):T('ready');const lt=document.createElement('em');lt.className='lvt';lt.textContent=gearTxt(x.id).replace(/^ · /,'');el.append(av,nm,lt,tag);
+    const tag=document.createElement('span');tag.textContent=x.id===net.host?T('hostTag'):T('ready');const lt=document.createElement('em');lt.className='lvt';lt.textContent=gearTxt(x.id).replace(/^ · /,'');el.append(av,nm,lt,tag);const lp=lookOf(x.id);if(lp.src){el.classList.add('pic');el.style.backgroundImage='linear-gradient(rgba(20,12,6,.5),rgba(20,12,6,.62)),'+cssUrl(lp.src);}
     const w=net.wins[x.id];if(w){const b=document.createElement('b');b.textContent=T('wins',w);el.append(b);}return el;}));
   const n=list.length,host=net.isHost;
   document.querySelectorAll('#lobLv .chip').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.l===net.lv);b.disabled=!host;});
@@ -1334,17 +1344,17 @@ function setLook(card,look){let lk=card.querySelector(':scope>.lk');
   const moving=on&&!reduce&&look.an!=='spenta'&&look.an!=='respiro';lk.st=moving?{list:[src],an:look.an}:null;
   if(moving){scenes.add(lk.sc);kick();}else if(scenes.has(lk.sc)){scenes.delete(lk.sc);const c=lk.sc.cv;c.width=c.width;}}
 function refreshLooks(){const h=$('housing');if(inGame()&&!match.spect)setLook(h,lookOf(net.me));else setLook(h,{src:null,an:'spenta'});
-  document.querySelectorAll('.oppb').forEach(c=>setLook(c,lookOf(c.dataset.id)));}
+  document.querySelectorAll('.oppb').forEach(c=>setLook(c,lookOf(c.dataset.id)));if(net.on&&net.phase!=='game')renderLobby();}
 let lookKey='';var bgReady=false;
 function myLook(){const main=bgMain();let ref=null;if(!main)ref='-';else if(main!==bgURL){for(const [id,p] of net.players)if(p.bg&&p.bg.src===main){ref=id;break;}}return{an:anim,ref};}
 function shareLook(force){if(!net.on)return;const l=myLook(),k=l.an+'|'+l.ref;if(!force&&k===lookKey)return;lookKey=k;net.send({t:'look',from:net.me,an:l.an,ref:l.ref});}
-function applyBg(){bgReady=true;const main=bgMain(),has=!!main,game=inGame(),field=has&&bgMode==='campo'&&!game,moving=has&&anim!=='spenta'&&!game;
-  document.body.classList.toggle('hasbg',(has&&!field)||moving);
-  $('bgl').hidden=!(has&&!field);$('bgl').classList.toggle('breath',anim==='respiro');$('bgl').style.backgroundImage=has&&!field?cssUrl(main):'';
+function applyBg(){bgReady=true;const main=bgMain(),has=!!main,game=inGame(),under=bgMode==='campo',field=has&&under&&!game,page=has&&!under,moving=has&&anim!=='spenta'&&!game&&!under;
+  document.body.classList.toggle('hasbg',page||moving);
+  $('bgl').hidden=!page;$('bgl').classList.toggle('breath',anim==='respiro');$('bgl').style.backgroundImage=page?cssUrl(main):'';
   $('bgAnimL').hidden=!has;const sel=$('bgAnim');if(sel.dataset.lang!==lang){sel.replaceChildren(...ANIMS.map(x=>new Option(T('an_'+x),x)));sel.dataset.lang=lang;}sel.value=anim;
   runAnim(moving);refreshLooks();shareLook(false);
   boardEl.classList.toggle('img',field);boardEl.style.backgroundImage=field?cssUrl(main):'';
-  $('bgWhere').hidden=!has||game;$('bgWhere').setAttribute('aria-pressed',field);$('bgWhere').textContent=field?T('whereField'):T('wherePage');renderInv();}
+  $('bgWhere').hidden=!has;$('bgWhere').setAttribute('aria-pressed',field);$('bgWhere').textContent=field?T('whereField'):T('wherePage');renderInv();}
 function saveBg(){try{localStorage.setItem('cm-bgmode',bgMode);['cm-bg','cm-bgt','cm-bgremote','cm-bgs','cm-bgmine','cm-pick'].forEach(k=>localStorage.removeItem(k));}catch(e){}
   idb.set('bgs',{list:myBgs,mine:bgURL,pick});}
 function renderInv(){const box=$('inv'),main=bgMain(),items=myBgs.map(x=>({src:x.src,mine:true,color:net.color,name:''}));
@@ -1368,7 +1378,7 @@ function loadFile(f){if(!f||!/^image\//.test(f.type)){toast(T('t_notImg'));retur
     addMine(c.toDataURL('image/jpeg',.85));};
   img.onerror=()=>{URL.revokeObjectURL(u);toast(T('t_badImg'));};img.src=u;}
 $('bgFile').onchange=e=>{loadFile(e.target.files[0]);e.target.value='';};
-$('bgWhere').onclick=()=>{bgMode=bgMode==='campo'?'pagina':'campo';applyBg();saveBg();};
+$('bgWhere').onclick=()=>{bgMode=bgMode==='campo'?'pagina':'campo';applyBg();saveBg();if(bgMode==='campo'&&net.on&&net.phase!=='game')toast(T('whereLobby'));};
 $('bgAnim').onchange=e=>{if(ANIMS.includes(e.target.value))anim=e.target.value;applyBg();try{localStorage.setItem('cm-anim',anim);}catch(e){}};
 addEventListener('dragover',e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes('Files'))return;e.preventDefault();e.dataTransfer.dropEffect='copy';document.body.classList.add('drag');});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag');});
