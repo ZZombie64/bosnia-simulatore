@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Bosnia Simulatore</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:28px 18px 60px;line-height:1.6;color:#2b2118;background:#fbf6ec}
+@media(prefers-color-scheme:dark){body{color:#f1e7d6;background:#1b140d}a{color:#ffd34a}}
+h1{font-size:30px;margin:0 0 4px}h2{margin-top:30px;font-size:21px}
+.top{display:flex;align-items:center;gap:12px}.top img{width:44px;height:44px}
+.muted{opacity:.7}.lang{margin:12px 0 26px}hr{border:0;border-top:1px solid rgba(128,128,128,.35);margin:44px 0}
+</style>
+</head>
+<body>
+<div class="top"><img src="icon.svg" alt=""><h1>Privacy Policy</h1></div>
+<p class="muted">Bosnia Simulatore · Last updated: 9 December 2026</p>
+<p class="lang"><a href="#it">Versione italiana più sotto ↓</a> · <a href="terms.html">Terms of Service</a> · <a href="./">Play</a></p>
+
+<p>Bosnia Simulatore is a free, non-commercial multiplayer Minesweeper game, made by a hobby developer (GitHub: <a href="https://github.com/ZZombie64">ZZombie64</a>). It can be played in a web browser or as a Discord Activity. This page explains what data the game uses and where it goes.</p>
+
+<h2>Short version</h2>
+<ul>
+<li>There are no accounts, no ads, no analytics and no tracking cookies.</li>
+<li>Your progress and settings are saved only in your own browser.</li>
+<li>What you share in a room (name, picture, chat, sounds, backgrounds, moves) is sent to the other players in that room.</li>
+<li>If you play online, your name and stats can appear on the public global leaderboard. You can remove yourself at any time.</li>
+</ul>
+
+<h2>Data the game uses</h2>
+<ul>
+<li><b>Name and profile picture.</b> The name you type, or your Discord display name, and the picture you choose, or your Discord avatar. When playing on Discord, the game receives your Discord user ID, username, display name and avatar from Discord, only to show your name and picture. Your Discord ID is not stored or sent to other players.</li>
+<li><b>Game content you share.</b> Your moves, chat messages, uploaded sounds (or audio extracted from a video you choose), uploaded background images or GIFs, and the items you have equipped.</li>
+<li><b>Progress and settings.</b> Level, XP, coins, crates, inventory, language, volume and similar settings. These are stored in your browser's local storage on your device.</li>
+<li><b>Leaderboard entry.</b> If you have played online, the game publishes a small public entry: your name, level, total XP, number of games, wins and kills, your equipped title, your Discord avatar link (if any) and a random ID created on your device. Uploaded pictures are not included.</li>
+</ul>
+
+<h2>Where data goes</h2>
+<ul>
+<li><b>Other players.</b> Room data is delivered to the other players in the same room in real time.</li>
+<li><b>Message relays.</b> The game has no server of its own. It uses free public MQTT message brokers run by third parties (EMQX, <a href="https://www.emqx.com/en/mqtt/public-mqtt5-broker">broker.emqx.io</a>, and HiveMQ, <a href="https://www.hivemq.com/mqtt/public-mqtt-broker/">broker.hivemq.com</a>) to pass messages between players. Connections are encrypted (TLS), but these brokers are public: anyone who knows a room code could in principle read that room's messages. <b>Do not share anything private in the game.</b> Room messages are not kept by the game after a match. Leaderboard entries are stored on these brokers as "retained" messages until you remove them or the broker deletes them.</li>
+<li><b>Hosting.</b> The game files are hosted on <a href="https://pages.github.com/">GitHub Pages</a>. GitHub may log technical data such as IP addresses, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+<li><b>Discord.</b> When played as a Discord Activity, traffic passes through Discord's proxy, and <a href="https://discord.com/privacy">Discord's Privacy Policy</a> also applies.</li>
+</ul>
+<p>The game does not sell data, does not use it for advertising and does not share it with anyone else.</p>
+
+<h2>Your choices and deleting data</h2>
+<ul>
+<li><b>Leaderboard:</b> open 🏆 in the game and press "Remove me from the leaderboard". This deletes your entry from both brokers.</li>
+<li><b>Data on your device:</b> clear the site's data in your browser (or Discord's app data) to delete your progress and settings.</li>
+<li><b>Shared content:</b> you can remove your uploaded sound or background in the game at any time. Other players only receive it while you are in the room with them.</li>
+</ul>
+
+<h2>Children</h2>
+<p>The game does not ask for age or personal contact details. On Discord, Discord's minimum age rules apply. Parents who have concerns can contact us using the link below.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be published on this page with a new date. For questions or removal requests, open an issue at <a href="https://github.com/ZZombie64/bosnia-simulatore/issues">github.com/ZZombie64/bosnia-simulatore/issues</a>.</p>
+
+<hr id="it">
+
+<div class="top"><img src="icon.svg" alt=""><h1>Informativa sulla privacy</h1></div>
+<p class="muted">Bosnia Simulatore · Ultimo aggiornamento: 9 dicembre 2026</p>
+<p class="lang"><a href="terms.html#it">Termini d'uso</a> · <a href="./">Gioca</a></p>
+
+<p>Bosnia Simulatore è un Campo Minato multigiocatore gratuito e senza scopo di lucro, fatto per hobby (GitHub: <a href="https://github.com/ZZombie64">ZZombie64</a>). Si gioca nel browser o come Activity di Discord. Questa pagina spiega quali dati usa il gioco e dove vanno.</p>
+
+<h2>In breve</h2>
+<ul>
+<li>Niente account, niente pubblicità, niente statistiche di tracciamento, niente cookie di tracciamento.</li>
+<li>I tuoi progressi e le impostazioni restano salvati solo nel tuo browser.</li>
+<li>Quello che condividi in una stanza (nome, foto, chat, suoni, sfondi, mosse) arriva agli altri giocatori di quella stanza.</li>
+<li>Se giochi online, il tuo nome e le statistiche possono comparire nella classifica globale pubblica. Puoi toglierti quando vuoi.</li>
+</ul>
+
+<h2>Dati usati</h2>
+<ul>
+<li><b>Nome e foto profilo:</b> il nome che scrivi (o il nome di Discord) e la foto che scegli (o l'avatar di Discord). Su Discord il gioco riceve da Discord ID utente, nome utente, nome visualizzato e avatar, solo per mostrare nome e foto. L'ID Discord non viene salvato né inviato agli altri.</li>
+<li><b>Contenuti che condividi:</b> mosse, messaggi in chat, suoni caricati (o l'audio preso da un video che scegli), immagini o GIF di sfondo e gli oggetti equipaggiati.</li>
+<li><b>Progressi e impostazioni:</b> livello, XP, monete, casse, inventario, lingua, volume e simili, salvati nella memoria locale del browser sul tuo dispositivo.</li>
+<li><b>Classifica:</b> se hai giocato online, il gioco pubblica una piccola voce pubblica con nome, livello, XP totale, partite, vittorie, kill, titolo equipaggiato, link dell'avatar Discord (se c'è) e un ID casuale creato sul tuo dispositivo. Le foto caricate non sono incluse.</li>
+</ul>
+
+<h2>Dove vanno i dati</h2>
+<ul>
+<li><b>Altri giocatori:</b> i dati della stanza arrivano in tempo reale agli altri giocatori della stessa stanza.</li>
+<li><b>Server di messaggi:</b> il gioco non ha un server suo. Usa server MQTT pubblici e gratuiti gestiti da terzi (EMQX, broker.emqx.io, e HiveMQ, broker.hivemq.com) per passare i messaggi tra i giocatori. Le connessioni sono cifrate (TLS), ma questi server sono pubblici: chi conosce il codice di una stanza potrebbe in teoria leggerne i messaggi. <b>Non condividere nel gioco niente di privato.</b> Il gioco non conserva i messaggi della stanza dopo la partita. Le voci della classifica restano su questi server finché non le togli o finché il server non le cancella.</li>
+<li><b>Hosting:</b> i file del gioco sono su GitHub Pages, che può registrare dati tecnici come l'indirizzo IP secondo l'informativa di GitHub.</li>
+<li><b>Discord:</b> come Activity, il traffico passa dal proxy di Discord e vale anche l'informativa privacy di Discord.</li>
+</ul>
+<p>Il gioco non vende i dati, non li usa per pubblicità e non li condivide con nessun altro.</p>
+
+<h2>Le tue scelte e la cancellazione</h2>
+<ul>
+<li><b>Classifica:</b> apri 🏆 nel gioco e premi "Toglimi dalla classifica". La tua voce viene cancellata da entrambi i server.</li>
+<li><b>Dati sul dispositivo:</b> cancella i dati del sito nel browser (o i dati dell'app Discord) per eliminare progressi e impostazioni.</li>
+<li><b>Contenuti condivisi:</b> puoi togliere in ogni momento il tuo suono o sfondo. Gli altri li ricevono solo mentre sei nella stanza con loro.</li>
+</ul>
+
+<h2>Minori</h2>
+<p>Il gioco non chiede l'età né dati di contatto. Su Discord valgono i limiti di età di Discord. I genitori con dubbi possono contattarci dal link qui sotto.</p>
+
+<h2>Modifiche e contatti</h2>
+<p>Se questa informativa cambia, la nuova versione sarà pubblicata qui con una nuova data. Per domande o richieste di rimozione apri una segnalazione su <a href="https://github.com/ZZombie64/bosnia-simulatore/issues">github.com/ZZombie64/bosnia-simulatore/issues</a>.</p>
+</body>
+</html>
